@@ -12,828 +12,413 @@
         gtag('js', new Date());
         gtag('config', 'G-X26Z82V6J2');
     </script>
-    <title>j8q labs — AI infrastructure that actually works</title>
+    <title>j8q labs — hybrid AI infrastructure for regulated enterprise</title>
     <meta name="description" content="Tools, insights, and consulting for hybrid AI platforms — from someone who's built them in regulated enterprise.">
+    <link rel="canonical" href="https://j8q.dev/">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="j8q labs">
+    <meta property="og:title" content="j8q labs — hybrid AI infrastructure for regulated enterprise">
+    <meta property="og:description" content="Tools, insights, and consulting for hybrid AI platforms — from someone who's built them in regulated enterprise.">
+    <meta property="og:url" content="https://j8q.dev/">
+    <meta property="og:image" content="https://j8q.dev/logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="j8q labs — hybrid AI infrastructure for regulated enterprise">
+    <meta name="twitter:description" content="Tools, insights, and consulting for hybrid AI platforms — from someone who's built them in regulated enterprise.">
+    <meta name="twitter:image" content="https://j8q.dev/logo.png">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="logo.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <style>
-        :root {
-            --bg-primary: #151c28;
-            --bg-secondary: #1a2332;
-            --bg-tertiary: #222d3d;
-            --text-primary: #fafafa;
-            --text-secondary: #a1a1a1;
-            --text-muted: #6b6b6b;
-            --accent: #3b82f6;
-            --accent-hover: #2563eb;
-            --border: #262626;
-            --success: #22c55e;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
-            min-height: 100vh;
-        }
-
-        a {
-            color: var(--accent);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        a:hover {
-            color: var(--accent-hover);
-        }
-
-        .container {
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* Navigation */
-        nav {
-            padding: 24px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        nav .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .nav-brand {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            letter-spacing: -0.02em;
-        }
-
-        nav .container {
-            position: relative;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .logo img {
-            height: 48px;
-            width: auto;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 32px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: var(--text-primary);
-        }
-
-        /* Hero */
-        .hero {
-            padding: 80px 0;
-            text-align: center;
-        }
-
-        .hero h1 {
-            font-size: 2.75rem;
-            font-weight: 700;
-            line-height: 1.2;
-            margin-bottom: 24px;
-            letter-spacing: -0.02em;
-        }
-
-        .hero .subtitle {
-            font-size: 1.25rem;
-            color: var(--text-secondary);
-            max-width: 540px;
-            margin: 0 auto 40px;
-        }
-
-        .cta-button {
-            display: inline-block;
-            background: var(--accent);
-            color: white;
-            padding: 14px 28px;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: background 0.2s, transform 0.2s;
-        }
-
-        .cta-button:hover {
-            background: var(--accent-hover);
-            color: white;
-            transform: translateY(-1px);
-        }
-
-        /* Sections */
-        section {
-            padding: 64px 0;
-            border-top: 1px solid var(--border);
-        }
-
-        section h2 {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 32px;
-            letter-spacing: -0.01em;
-        }
-
-        /* Pillars */
-        .pillars {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-        }
-
-        @media (max-width: 640px) {
-            .pillars {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .pillar {
-            padding: 24px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-        }
-
-        .pillar h3 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            color: var(--text-primary);
-            margin-bottom: 12px;
-        }
-
-        .pillar p {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-        }
-
-        .pillar {
-            text-align: center;
-        }
-
-        .cta-substack {
-            display: inline-block;
-            margin-top: 16px;
-            background: #ff6719;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: background 0.2s, transform 0.2s;
-        }
-
-        .cta-contact {
-            display: inline-block;
-            margin-top: 16px;
-            background: #22c55e;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: background 0.2s, transform 0.2s;
-        }
-
-        .cta-contact:hover {
-            background: #16a34a;
-            color: white;
-            transform: translateY(-1px);
-        }
-
-        .github-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 16px;
-            background: #0d1117;
-            border: 1px solid #3d444d;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: background 0.2s, transform 0.2s;
-        }
-
-        .github-link:hover {
-            background: #161b22;
-            color: white;
-            transform: translateY(-1px);
-        }
-
-        .github-link svg {
-            width: 18px;
-            height: 18px;
-            fill: currentColor;
-        }
-
-        .cta-substack:hover {
-            background: #e55a14;
-            color: white;
-            transform: translateY(-1px);
-        }
-
-        /* Project Card */
-        .project-card {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 32px;
-        }
-
-        .project-card h3 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .project-link {
-            color: var(--accent);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .project-link:hover {
-            color: var(--accent-hover);
-            text-decoration: underline;
-        }
-
-        .project-card .tagline {
-            color: var(--accent);
-            font-size: 0.95rem;
-            margin-bottom: 16px;
-        }
-
-        .project-card p {
-            color: var(--text-secondary);
-            margin-bottom: 20px;
-        }
-
-        .badge {
-            display: inline-block;
-            background: var(--bg-tertiary);
-            color: var(--text-muted);
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-
-        /* Report Card */
-        .report-card {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 32px;
-            display: flex;
-            gap: 24px;
-            align-items: flex-start;
-        }
-
-        @media (max-width: 640px) {
-            .report-card {
-                flex-direction: column;
-            }
-        }
-
-        .report-icon {
-            flex-shrink: 0;
-            width: 64px;
-            height: 64px;
-            background: var(--bg-tertiary);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .report-icon svg {
-            width: 32px;
-            height: 32px;
-            fill: var(--accent);
-        }
-
-        .report-content {
-            flex: 1;
-        }
-
-        .report-content h3 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .report-content .tagline {
-            color: var(--accent);
-            font-size: 0.95rem;
-            margin-bottom: 12px;
-        }
-
-        .report-content p {
-            color: var(--text-secondary);
-            margin-bottom: 20px;
-        }
-
-        .download-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--accent);
-            color: white;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: background 0.2s, transform 0.2s;
-        }
-
-        .download-button:hover {
-            background: var(--accent-hover);
-            color: white;
-            transform: translateY(-1px);
-        }
-
-        .download-button svg {
-            width: 18px;
-            height: 18px;
-            fill: currentColor;
-        }
-
-        .free-badge {
-            display: inline-block;
-            background: rgba(34, 197, 94, 0.15);
-            color: #22c55e;
-            padding: 4px 10px;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-left: 12px;
-        }
-
-        /* Newsletter */
-        .newsletter {
-            text-align: center;
-        }
-
-        .newsletter p {
-            color: var(--text-secondary);
-            margin-bottom: 24px;
-        }
-
-        .substack-embed {
-            display: flex;
-            justify-content: center;
-        }
-
-        .substack-embed iframe {
-            max-width: 100%;
-        }
-
-        /* For Who */
-        .for-who ul {
-            list-style: none;
-        }
-
-        .for-who li {
-            color: var(--text-secondary);
-            padding: 12px 0;
-            border-bottom: 1px solid var(--border);
-            padding-left: 24px;
-            position: relative;
-        }
-
-        .for-who li:last-child {
-            border-bottom: none;
-        }
-
-        .for-who li::before {
-            content: "→";
-            position: absolute;
-            left: 0;
-            color: var(--accent);
-        }
-
-        /* Contact Form */
-        .contact-form {
-            max-width: 480px;
-            margin: 0 auto;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.9rem;
-            font-weight: 500;
-            margin-bottom: 8px;
-            color: var(--text-secondary);
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px 16px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            color: var(--text-primary);
-            font-family: inherit;
-            font-size: 1rem;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-        }
-
-        .form-group textarea {
-            min-height: 120px;
-            resize: vertical;
-        }
-
-        .form-group input::placeholder,
-        .form-group textarea::placeholder {
-            color: var(--text-muted);
-        }
-
-        .submit-button {
-            width: 100%;
-            background: var(--accent);
-            color: white;
-            padding: 14px 28px;
-            border: none;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: background 0.2s, transform 0.2s;
-        }
-
-        .submit-button:hover {
-            background: var(--accent-hover);
-            transform: translateY(-1px);
-        }
-
-        .form-success {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 20px;
-            padding: 16px;
-            background: rgba(34, 197, 94, 0.1);
-            border: 1px solid #22c55e;
-            border-radius: 8px;
-            color: #22c55e;
-            font-weight: 500;
-        }
-
-        /* Footer */
-        footer {
-            padding: 48px 0;
-            border-top: 1px solid var(--border);
-            text-align: center;
-        }
-
-        .footer-brand {
-            font-weight: 600;
-            margin-bottom: 16px;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 24px;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            display: inline-flex;
-            align-items: center;
-        }
-
-        .footer-links a:hover {
-            color: var(--text-primary);
-        }
-
-        .footer-links svg {
-            transition: color 0.2s;
-        }
-
-        .copyright {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
-
-        /* Responsive */
-        @media (max-width: 640px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero .subtitle {
-                font-size: 1.1rem;
-            }
-
-            .nav-links {
-                gap: 20px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="/assets/site.css">
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="/assets/site.js" defer></script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <div class="container">
-            <a href="/" class="logo"><img src="logo.png" alt="j8q labs"></a>
-            <span class="nav-brand">j8q labs</span>
-            <ul class="nav-links">
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#reports">Reports</a></li>
-                <li><a href="https://j8qlabs.substack.com" target="_blank">Blog</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Hero -->
-    <header class="hero">
-        <div class="container">
-            <h1>Hybrid AI Infrastructure for Regulated Enterprises.</h1>
-            <p class="subtitle">
-                Don't start from scratch. Leverage battle-tested tools, architecture 
-                and insights for hybrid AI platforms that are proved to work 
-                in regulated enterprise.
-            </p>
-            <a href="https://j8qlabs.substack.com/subscribe" class="cta-substack" target="_blank">
-                Subscribe to the Newsletter
-            </a>
-        </div>
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Primary">
+            <div class="container nav-inner">
+                <a href="/" class="logo"><img src="/assets/logo-header.png" alt="j8q labs" width="127" height="80"></a>
+                <ul class="nav-links">
+                    <li class="nav-dropdown">
+                        <button class="nav-drop-toggle" aria-expanded="false" aria-controls="menu-products">
+                            Products
+                            <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg>
+                        </button>
+                        <ul class="dropdown-menu" id="menu-products">
+                            <li><a href="/products/deletionreceipt/">
+                                <span class="dd-label">deletionreceipt</span>
+                                <span class="dd-desc">Erasure auditing for Apache Iceberg</span>
+                            </a></li>
+                            <li><a href="/sentinel/">
+                                <span class="dd-label">Sentinel</span>
+                                <span class="dd-desc">ML governance for financial AI</span>
+                            </a></li>
+                            <li><a href="/products/researcherhub/">
+                                <span class="dd-label">ResearcherHub</span>
+                                <span class="dd-desc">The missing UI for GPU orchestration</span>
+                            </a></li>
+                        </ul>
+                    </li>
+                    <li><a href="/reports/">Reports</a></li>
+                    <li><a href="https://j8qlabs.substack.com" target="_blank" rel="noopener">Writing <span class="external-mark" aria-hidden="true">↗</span></a></li>
+                    <li><a href="/about/">About</a></li>
+                    <li><a href="/#contact" class="nav-cta">Contact</a></li>
+                </ul>
+                <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </nav>
     </header>
 
-    <!-- What We Do -->
-    <section>
-        <div class="container">
-            <div class="pillars">
-                <div class="pillar">
-                    <h3>Newsletter</h3>
-                    <p>Practical insights on ML platforms and GPU infrastructure.</p>
-                    <a href="https://j8qlabs.substack.com/subscribe" class="cta-substack" target="_blank">Subscribe</a>
-                </div>
-                <div class="pillar">
-                    <h3>Contributions</h3>
-                    <p>Tools for ML platform teams — starting with ResearcherHub.</p>
-                    <a href="https://github.com/orgs/j8q-labs/repositories" class="github-link" target="_blank">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                        GitHub
-                    </a>
-                </div>
-                <div class="pillar">
-                    <h3>Consultations</h3>
-                    <p>Hands-on help deploying hybrid AI infrastructure.</p>
-                    <a href="#contact" class="cta-contact">Contact</a>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div class="drawer-backdrop"></div>
+    <nav class="drawer" id="mobile-drawer" aria-label="Mobile">
+        <button class="drawer-close" aria-label="Close menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <ul>
+            <li>
+                <button class="drawer-group-toggle" aria-expanded="false" aria-controls="drawer-products">
+                    Products
+                    <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg>
+                </button>
+                <ul class="drawer-sub" id="drawer-products">
+                    <li><a href="/products/deletionreceipt/">deletionreceipt</a></li>
+                    <li><a href="/sentinel/">Sentinel</a></li>
+                    <li><a href="/products/researcherhub/">ResearcherHub</a></li>
+                </ul>
+            </li>
+            <li><a href="/reports/">Reports</a></li>
+            <li><a href="https://j8qlabs.substack.com" target="_blank" rel="noopener">Writing <span class="external-mark" aria-hidden="true">↗</span></a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/#contact">Contact</a></li>
+        </ul>
+    </nav>
 
-    <!-- Projects -->
-    <section id="projects">
-        <div class="container">
-            <h2>What We're Building</h2>
-            <div class="project-card">
-                <h3><a href="/sentinel/" class="project-link">Sentinel</a></h3>
-                <p class="tagline">ML governance for financial AI.</p>
-                <p>
-                    Model versioning, approval workflows, and audit trails
-                    that satisfy regulators without slowing down your team.
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero" aria-labelledby="hero-heading">
+            <div class="container">
+                <h1 id="hero-heading">Hybrid AI infrastructure <span class="accent">for regulated enterprise.</span></h1>
+                <p class="value-prop">Tools, architecture, and writing for teams running ML platforms where auditors are part of the pipeline.</p>
+                <p class="subtitle">
+                    Don't start from scratch. j8q labs builds <strong>open-source tools</strong> and shares
+                    <strong>what actually works</strong> — from GPU scheduling to erasure audits —
+                    drawn from building hybrid AI platforms in regulated enterprise.
                 </p>
-                <span class="badge">Coming Soon</span>
+                <div class="hero-ctas">
+                    <a href="#products" class="cta-button">Explore the tools</a>
+                    <a href="https://j8qlabs.substack.com/subscribe" class="cta-substack" target="_blank" rel="noopener">Subscribe</a>
+                </div>
+                <!-- GAP: headline stat counters — intentionally omitted. Requires verified,
+                     countable numbers (users, downloads, deployments); nothing countable is
+                     verified today. See GAPS.md. -->
             </div>
-            <div class="project-card" style="margin-top: 24px;">
-                <h3><a href="https://github.com/j8q-labs/researcherhub" target="_blank" class="project-link">ResearcherHub</a></h3>
-                <p class="tagline">The missing UI for GPU orchestration.</p>
+        </section>
+
+        <!-- GAP: client logo wall — intentionally omitted. Requires named clients with
+             written permission to display their logos; j8q labs has none publishable.
+             See GAPS.md. -->
+
+        <!-- Capabilities -->
+        <section aria-labelledby="capabilities-heading">
+            <div class="container">
+                <h2 id="capabilities-heading">What this lab <span class="accent">works on.</span></h2>
+                <p class="section-intro">Six things, all of them practiced — none of them aspirational.</p>
+                <div class="capability-grid">
+                    <div class="capability-card reveal">
+                        <h3>Hybrid &amp; on-prem AI platforms</h3>
+                        <p>Architecture for AI platforms that run on-prem, in cloud, or both — under enterprise constraints.</p>
+                    </div>
+                    <div class="capability-card reveal">
+                        <h3>GPU scheduling &amp; orchestration</h3>
+                        <p>Job submission, queue visibility, and environment management on Run:AI, KAI Scheduler, and Slurm.</p>
+                    </div>
+                    <div class="capability-card reveal">
+                        <h3>ML governance &amp; audit evidence</h3>
+                        <p>Model versioning, approval workflows, and audit trails that satisfy regulators.</p>
+                    </div>
+                    <div class="capability-card reveal">
+                        <h3>Lakehouse &amp; data-layer architecture</h3>
+                        <p>Open-source AI data layers — from OLTP systems through feature stores and governance.</p>
+                    </div>
+                    <div class="capability-card reveal">
+                        <h3>Compliance workflows</h3>
+                        <p>Compliance-ready ML deployment for regulated industries: lineage, immutable logs, audit packages.</p>
+                    </div>
+                    <div class="capability-card reveal">
+                        <h3>Open-source tooling</h3>
+                        <p>MIT-licensed tools for platform teams, developed in the open on GitHub.</p>
+                    </div>
+                </div>
+                <!-- GAP: partner badges (AWS/Azure/Databricks tiers) — intentionally omitted.
+                     j8q labs holds no partner certifications; vendor logos would imply
+                     endorsement. See GAPS.md. -->
+            </div>
+        </section>
+
+        <!-- Products -->
+        <section id="products" aria-labelledby="products-heading">
+            <div class="container">
+                <h2 id="products-heading">The <span class="accent">tools.</span></h2>
+                <p class="section-intro">Built for the problems above. One shipping, two in the works.</p>
+
+                <div class="product-row reveal">
+                    <div class="product-text">
+                        <p class="kicker">Shipping · Open source (MIT)</p>
+                        <h3>deletionreceipt</h3>
+                        <p>
+                            A read-only auditor for lakehouses on Apache Iceberg. You ran the
+                            delete — is the data actually gone, and can you prove it? <code>dr</code> reads
+                            Iceberg metadata plus the underlying Parquet files and emits a
+                            tamper-evident receipt with a verdict per data subject.
+                        </p>
+                        <p class="capabilities-heading">Core capabilities</p>
+                        <ul class="capability-list">
+                            <li>Six-verdict taxonomy per data subject</li>
+                            <li>Tamper-evident JSON receipts</li>
+                            <li>Ed25519 signing &amp; receipt chaining</li>
+                            <li>CI erasure gate via exit codes</li>
+                            <li>Salted hashes — no subject values stored</li>
+                            <li>Explicit UNKNOWN, never a silent pass</li>
+                        </ul>
+                        <a href="/products/deletionreceipt/" class="cta-button">How it works</a>
+                    </div>
+                    <div class="product-visual terminal" aria-hidden="true">
+                        <div><span class="prompt">$</span> <span class="cmd">dr audit db.users --catalog my_catalog \</span></div>
+                        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmd">--column email --values-file subjects.txt \</span></div>
+                        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmd">--prev last-receipt.json --sign ed25519-key.pem</span></div>
+                        <div><span class="prompt">$</span> <span class="cmd">dr verify receipt.json --pubkey audit-pub.pem</span></div>
+                    </div>
+                </div>
+
+                <div class="product-row flip reveal">
+                    <div class="product-text">
+                        <p class="kicker">Coming soon · In design</p>
+                        <h3>Sentinel</h3>
+                        <p>
+                            ML governance for financial AI. Model versioning, approval workflows,
+                            and audit trails that satisfy regulators without slowing down your team.
+                        </p>
+                        <p class="capabilities-heading">Core capabilities</p>
+                        <ul class="capability-list">
+                            <li>Version control for models, not just code</li>
+                            <li>Approval workflows with promotion gates</li>
+                            <li>Full data lineage, source to prediction</li>
+                            <li>Immutable logs of versions and decisions</li>
+                            <li>Pre-built templates (SR 11-7, MRM)</li>
+                            <li>Export-ready audit packages</li>
+                        </ul>
+                        <a href="/sentinel/" class="cta-button">Learn more</a>
+                    </div>
+                    <div class="product-visual">
+                        <span class="status-pill">Coming Soon</span>
+                        <p class="visual-note">In design. The whitepaper covers the architecture behind it.</p>
+                        <a href="/reports/ml-governance-whitepaper.html">Read the whitepaper →</a>
+                    </div>
+                </div>
+
+                <div class="product-row reveal">
+                    <div class="product-text">
+                        <p class="kicker">Coming soon · In development</p>
+                        <h3>ResearcherHub</h3>
+                        <p>
+                            The missing UI for GPU orchestration. A self-service portal for ML
+                            researchers — job submission, queue visibility, and environment
+                            management on top of Run:AI, KAI Scheduler, and Slurm.
+                        </p>
+                        <p class="capabilities-heading">Core capabilities</p>
+                        <ul class="capability-list">
+                            <li>Self-service job submission</li>
+                            <li>Queue visibility</li>
+                            <li>Environment management</li>
+                            <li>Run:AI, KAI Scheduler, Slurm</li>
+                        </ul>
+                        <a href="/products/researcherhub/" class="cta-button">Learn more</a>
+                    </div>
+                    <div class="product-visual">
+                        <span class="status-pill">Coming Soon</span>
+                        <p class="visual-note">In development, in the open.</p>
+                        <a href="https://github.com/j8q-labs/researcherhub" class="github-link" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- GAP: case studies with metrics — intentionally omitted. Requires
+                     publishable client engagements with verified numbers and written
+                     consent; none exist. See GAPS.md. -->
+            </div>
+        </section>
+
+        <!-- Reports -->
+        <section id="reports" aria-labelledby="reports-heading">
+            <div class="container">
+                <h2 id="reports-heading">Free <span class="accent">reports.</span></h2>
+                <p class="section-intro">Long-form architecture writing. No email gate.</p>
+                <div class="report-grid">
+                    <div class="report-card reveal">
+                        <div class="report-icon">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/><path d="M8 12h8v2H8zm0 4h8v2H8z"/></svg>
+                        </div>
+                        <div class="report-content">
+                            <h3>Strategic Architecture Recommendation<span class="free-badge">Free</span></h3>
+                            <p class="tagline">The On-Premises Enterprise AI Data Layer</p>
+                            <p>
+                                A guide to building a localized, open-source AI data layer — strategic
+                                rationale, core principles, and a complete stack from OLTP through
+                                feature stores and governance.
+                            </p>
+                            <a href="/reports/data_arch_report.pdf" class="download-button" download>
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                                Download PDF
+                            </a>
+                        </div>
+                    </div>
+                    <div class="report-card reveal">
+                        <div class="report-icon">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/><path d="M8 12h8v2H8zm0 4h8v2H8z"/></svg>
+                        </div>
+                        <div class="report-content">
+                            <h3>ML Governance Whitepaper<span class="free-badge">Free</span></h3>
+                            <p class="tagline">Compliance-Ready Machine Learning Architecture</p>
+                            <p>
+                                Why traditional CI/CD fails in regulated environments and the
+                                architectural patterns that fix it — the thinking behind Sentinel.
+                            </p>
+                            <a href="/reports/ml-governance-whitepaper.html" class="download-button">
+                                Read online
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin-top: 24px;"><a href="/reports/">All reports →</a></p>
+            </div>
+        </section>
+
+        <!-- For Who -->
+        <section aria-labelledby="for-who-heading">
+            <div class="container-narrow for-who">
+                <h2 id="for-who-heading">Built for platform teams in regulated industries.</h2>
+                <ul>
+                    <li>ML Platform Engineers tired of reinventing the wheel</li>
+                    <li>MLOps leads evaluating on-prem vs cloud vs hybrid</li>
+                    <li>Engineering managers navigating audits and compliance</li>
+                    <li>Anyone who's deployed Run.AI and thought "now what?"</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- GAP: testimonials — intentionally omitted. Requires ≥2 attributable client
+             quotes (name, title, company, written consent); none exist anywhere in this
+             repo. See GAPS.md. -->
+
+        <!-- Newsletter -->
+        <section class="newsletter" aria-labelledby="newsletter-heading">
+            <div class="container-narrow">
+                <h2 id="newsletter-heading">Get the newsletter.</h2>
                 <p>
-                    Self-service portal for ML researchers — job submission,
-                    queue visibility, and environment management on top of
-                    Run.AI, KAI Scheduler, and Slurm.
+                    1-2 posts per month on ML platforms, GPU orchestration,
+                    and building AI infrastructure in regulated enterprise.<br>
+                    No spam. No fluff. Just what works.
                 </p>
-                <span class="badge">Coming Soon</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Reports -->
-    <section id="reports">
-        <div class="container">
-            <h2>Free Reports</h2>
-            <div class="report-card">
-                <div class="report-icon">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/><path d="M8 12h8v2H8zm0 4h8v2H8z"/></svg>
-                </div>
-                <div class="report-content">
-                    <h3>Strategic Architecture Recommendation<span class="free-badge">Free</span></h3>
-                    <p class="tagline">The On-Premises Enterprise AI Data Layer</p>
-                    <p>
-                        A comprehensive guide to building a localized, open-source AI data layer.
-                        Covers the strategic rationale for on-premises infrastructure, core architectural
-                        principles, and a complete technology stack from OLTP systems through feature stores
-                        and governance.
-                    </p>
-                    <a href="reports/data_arch_report.pdf" class="download-button" download>
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                        Download PDF
-                    </a>
+                <div class="substack-embed">
+                    <iframe title="Subscribe to the j8q labs newsletter" src="https://j8qlabs.substack.com/embed" width="480" height="150" style="border:1px solid #333; background:#1a2332; border-radius: 8px;" frameborder="0" scrolling="no"></iframe>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- For Who -->
-    <section>
-        <div class="container for-who">
-            <h2>Built for platform teams in regulated industries.</h2>
-            <ul>
-                <li>ML Platform Engineers tired of reinventing the wheel</li>
-                <li>MLOps leads evaluating on-prem vs cloud vs hybrid</li>
-                <li>Engineering managers navigating audits and compliance</li>
-                <li>Anyone who's deployed Run.AI and thought "now what?"</li>
-            </ul>
-        </div>
-    </section>
-
-    <!-- Newsletter -->
-    <section class="newsletter">
-        <div class="container">
-            <h2>Get the newsletter.</h2>
-            <p>
-                1-2 posts per month on ML platforms, GPU orchestration,
-                and building AI infrastructure in regulated enterprise.<br>
-                No spam. No fluff. Just what works.
-            </p>
-            <div class="substack-embed">
-                <iframe src="https://j8qlabs.substack.com/embed" width="480" height="150" style="border:1px solid #333; background:#1a2332; border-radius: 8px;" frameborder="0" scrolling="no"></iframe>
+        <!-- Contact -->
+        <section id="contact" aria-labelledby="contact-heading">
+            <div class="container-narrow">
+                <h2 id="contact-heading">Get in touch.</h2>
+                <form
+                    class="contact-form"
+                    action="https://formsubmit.co/hello@j8q.dev"
+                    method="POST"
+                >
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Your name"
+                            required
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@company.com"
+                            required
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            placeholder="What are you working on? How can we help?"
+                            required
+                        ></textarea>
+                    </div>
+                    <input type="hidden" name="_subject" value="New contact from j8q.dev">
+                    <input type="hidden" name="_captcha" value="false">
+                    <button type="submit" class="submit-button">Send Message</button>
+                    <div class="form-success" style="display: none;">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="#22c55e" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        Message sent to hello@j8q.dev
+                    </div>
+                </form>
             </div>
-        </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact">
-        <div class="container">
-            <h2>Get in touch.</h2>
-            <form
-                class="contact-form"
-                action="https://formsubmit.co/hello@j8q.dev"
-                method="POST"
-            >
-                <div class="form-group">
-                    <label for="name">Name</label>
-                    <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        placeholder="Your name"
-                        required
-                    >
-                </div>
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="you@company.com"
-                        required
-                    >
-                </div>
-                <div class="form-group">
-                    <label for="message">Message</label>
-                    <textarea
-                        id="message"
-                        name="message"
-                        placeholder="What are you working on? How can we help?"
-                        required
-                    ></textarea>
-                </div>
-                <input type="hidden" name="_subject" value="New contact from j8q.dev">
-                <input type="hidden" name="_captcha" value="false">
-                <button type="submit" class="submit-button">Send Message</button>
-                <div class="form-success" style="display: none;">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="#22c55e"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                    Message sent to hello@j8q.dev
-                </div>
-            </form>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer>
+    <footer class="site-footer">
         <div class="container">
-            <div class="footer-brand">j8q labs</div>
+            <ul class="footer-nav">
+                <li><a href="/#products">Products</a></li>
+                <li><a href="/reports/">Reports</a></li>
+                <li><a href="https://j8qlabs.substack.com" target="_blank" rel="noopener">Writing</a></li>
+                <li><a href="/about/">About</a></li>
+                <li><a href="/#contact">Contact</a></li>
+            </ul>
+            <hr>
             <div class="footer-links">
-                <a href="https://www.linkedin.com/company/j8q-labs" target="_blank" aria-label="LinkedIn">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                <a href="https://www.linkedin.com/company/j8q-labs" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
                 </a>
-                <a href="https://x.com/j8qlabs" target="_blank" aria-label="Twitter">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                <a href="https://x.com/j8qlabs" target="_blank" rel="noopener" aria-label="Twitter">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                 </a>
-                <a href="https://github.com/orgs/j8q-labs/repositories" target="_blank" aria-label="GitHub">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <a href="https://github.com/orgs/j8q-labs/repositories" target="_blank" rel="noopener" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
                 </a>
-                <a href="https://j8qlabs.substack.com" target="_blank" aria-label="Substack">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+                <a href="https://j8qlabs.substack.com" target="_blank" rel="noopener" aria-label="Substack">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
                 </a>
                 <a href="mailto:hello@j8q.dev" aria-label="Email">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z"/><path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z"/></svg>
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z"/><path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z"/></svg>
                 </a>
             </div>
-            <p class="copyright">© 2025 j8q labs</p>
+            <p class="copyright">© 2026 j8q labs</p>
         </div>
     </footer>
-
-    <script>
-        document.querySelector('.contact-form').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            const form = e.target;
-            const button = form.querySelector('.submit-button');
-            const successMsg = form.querySelector('.form-success');
-
-            button.textContent = 'Sending...';
-            button.disabled = true;
-
-            try {
-                await fetch(form.action, {
-                    method: 'POST',
-                    body: new FormData(form),
-                    headers: { 'Accept': 'application/json' }
-                });
-                form.reset();
-                button.style.display = 'none';
-                successMsg.style.display = 'flex';
-            } catch (error) {
-                button.textContent = 'Send Message';
-                button.disabled = false;
-                alert('Something went wrong. Please try again.');
-            }
-        });
-    </script>
 </body>
 </html>
