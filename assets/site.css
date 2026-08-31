@@ -279,12 +279,15 @@ html:not(.js) .nav-dropdown:focus-within .dropdown-menu {
     overflow-y: auto;
     transform: translateX(100%);
     visibility: hidden;
-    transition: transform 0.25s ease, visibility 0.25s;
+    /* visibility flips after the slide-out finishes on close… */
+    transition: transform 0.25s ease, visibility 0s linear 0.25s;
 }
 
 .drawer.open {
     transform: translateX(0);
     visibility: visible;
+    /* …and immediately on open, so focus can move into the drawer */
+    transition: transform 0.25s ease, visibility 0s;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -375,12 +378,13 @@ html:not(.js) .nav-dropdown:focus-within .dropdown-menu {
     z-index: 140;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.25s, visibility 0.25s;
+    transition: opacity 0.25s, visibility 0s linear 0.25s;
 }
 
 .drawer-backdrop.open {
     opacity: 1;
     visibility: visible;
+    transition: opacity 0.25s, visibility 0s;
 }
 
 /* Mobile breakpoint: JS builds the drawer, so only .js hides the inline links */

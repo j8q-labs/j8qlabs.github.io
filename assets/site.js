@@ -78,6 +78,9 @@
             if (backdrop) backdrop.classList.add('open');
             drawerToggle.setAttribute('aria-expanded', 'true');
             document.body.style.overflow = 'hidden';
+            /* Force a style recalc so the drawer is visible before we focus into
+               it — focus() on a visibility:hidden element is a no-op. */
+            void drawer.offsetHeight;
             var first = drawer.querySelector(focusablesSelector);
             if (first) first.focus();
         };
