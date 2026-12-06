@@ -1,9 +1,7 @@
-vLLM 0.34 shipped on 16 November and the cache block size grew from 16 to 64 tokens. If shorter prompts aren't caching anymore, try setting --block-size 16 explicitly.
+How many GPU-hours does prompt-caching save your team each month? Do your dashboards track the impact of platform decisions on GPU-hours?
 
-The cache size grew as well. vLLM used to leave about 8% of GPU memory unused as a safety margin. That memory now goes to the cache.
+For example, a routine upgrade to v0.34 of vLLM (the open-source inference engine), released 16 November, would increase the cache block size from 16 to 64. Bigger blocks make the cache cheaper to manage and faster to read, but short prompts hit the cache less frequently. When prompts miss the cache, your GPUs redo work they used to skip.
 
-To learn more about why prompt caching saves GPU-hours, or to track how often application teams are hitting the cache, check out the deep dive here.
+Two questions for your platform team: Do we track cache hit rates? How do hit rates fluctuate month to month?
 
-https://j8q.dev/p/prompt-caching-self-hosted-llms/
-
-Did your cache hit rate move after upgrading to 0.34? Curious what your before and after numbers look like.
+J8Q Labs helps business leaders run AI in-house: platforms, data, agents and compliance. Have questions about running AI on your own infrastructure? Ask in the comments, and we'll answer in a post.

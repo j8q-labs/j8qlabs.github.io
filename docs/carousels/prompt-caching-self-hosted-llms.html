@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prompt Caching on Self-Hosted LLMs: LinkedIn carousel</title>
+<!--
+  LinkedIn document carousel for /p/prompt-caching-self-hosted-llms/.
+  Each .slide is one 1080x1350 (4:5) page. Rebuild the PDF with:
+    node scripts/build-carousel.mjs docs/carousels/prompt-caching-self-hosted-llms.html
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: 1080px 1350px; margin: 0; }
+  :root {
+    --navy: #151c28;
+    --paper: #f5f4f0;
+    --ink: #151515;
+    --grey: #6f6f6f;
+    --rule: #dcdad3;
+    --blue: #2f5ce8;
+    --blue-soft: #dbe3fb;
+    --orange: #e07b39;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #888; }
+  body { font-family: 'Inter', -apple-system, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .slide {
+    width: 1080px; height: 1350px; position: relative; overflow: hidden;
+    background: var(--paper); padding: 88px 80px 0;
+    display: flex; flex-direction: column;
+    break-after: page; page-break-after: always;
+  }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  .slide.navy { background: var(--navy); color: #fafafa; }
+
+  /* Grid motif from the site's hero, with a blue glow */
+  .slide.navy::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(circle at 85% 12%, rgba(59,130,246,.35), transparent 45%),
+      linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size: auto, 60px 60px, 60px 60px;
+  }
+  .slide > * { position: relative; }
+
+  .crumb { font-size: 24px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); margin-bottom: 28px; }
+  .navy .crumb { color: #7ea8ff; }
+  h1 { font-size: 92px; line-height: 1.02; font-weight: 700; letter-spacing: -.025em; }
+  h2 { font-size: 60px; line-height: 1.08; font-weight: 700; letter-spacing: -.02em; margin-bottom: 36px; }
+  .rule { width: 120px; height: 8px; background: #3b82f6; margin: 48px 0; }
+  p { font-size: 34px; line-height: 1.38; margin-bottom: 26px; }
+  .dek { font-size: 40px; line-height: 1.32; color: #c9cfdb; }
+  .key { color: var(--blue); font-weight: 600; }
+  .navy .key { color: #7ea8ff; }
+  .muted { color: var(--grey); }
+  code { font-family: 'SF Mono', Menlo, monospace; font-size: .9em; background: var(--blue-soft); padding: 2px 10px; border-radius: 6px; }
+
+  /* Charts fill the space left above the footer, scaled to fit, never over it. */
+  .chart { flex: 1 1 0; min-height: 0; width: 1080px; margin: 0 -80px 104px; object-fit: contain; object-position: center top; display: block; }
+
+  .foot {
+    position: absolute; left: 80px; right: 80px; bottom: 56px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 22px; color: var(--grey);
+  }
+  .navy .foot { color: #8b93a3; }
+  .mark { font-weight: 800; letter-spacing: .18em; color: var(--ink); font-size: 24px; }
+  .navy .mark { color: #fafafa; }
+  .slide:has(.chart) .mark { visibility: hidden; }
+  .slide.cover { justify-content: center; padding-bottom: 120px; }
+  .swipe { font-size: 30px; font-weight: 600; color: #7ea8ff; }
+
+  /* Token-block diagrams */
+  .row-label { font-size: 26px; font-weight: 600; margin: 34px 0 12px; }
+  .blocks { display: flex; gap: 8px; }
+  .blk { height: 96px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 600; color: #fff; text-align: center; line-height: 1.15; }
+  .blk.hit { background: var(--blue); }
+  .blk.miss { background: var(--orange); }
+  .blk.waste { background: #c9c6bd; color: var(--ink); border: 3px dashed #8a877f; }
+  .blk-note { font-size: 26px; margin-top: 12px; }
+
+  /* Stacked tiers */
+  .tier { border-radius: 10px; padding: 26px 32px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+  .tier b { font-size: 32px; display: block; margin-bottom: 4px; }
+  .tier span { font-size: 26px; line-height: 1.3; }
+  .tier .tag { font-size: 22px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .t1 { background: var(--blue-soft); }
+  .t2 { background: #e6e4dd; }
+  .t3 { background: #fbe3d3; border: 3px solid var(--orange); }
+  .t3 .tag { color: var(--orange); }
+
+  /* Numbered list */
+  ol.steps { list-style: none; counter-reset: s; }
+  ol.steps li { counter-increment: s; font-size: 33px; line-height: 1.3; padding: 22px 0 22px 84px; position: relative; border-top: 2px solid var(--rule); }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 16px; width: 56px; height: 56px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; font-size: 28px; display: flex; align-items: center; justify-content: center; }
+  .navy ol.steps li { border-top-color: rgba(255,255,255,.14); }
+
+  .cards { display: grid; gap: 18px; }
+  .card { background: #fff; border: 2px solid var(--rule); border-radius: 10px; padding: 28px 32px; }
+  .card b { font-size: 32px; display: block; margin-bottom: 8px; }
+  .card span { font-size: 27px; line-height: 1.35; color: #333; }
+  .card.on { background: var(--blue-soft); border-color: var(--blue); }
+
+  .progress { position: absolute; top: 84px; right: 80px; font-size: 24px; font-weight: 600; letter-spacing: .04em; color: var(--grey); }
+  .navy .progress { color: #8b93a3; }
+  a.cta { color: #fafafa; text-decoration: none; display: block; }
+  a.cta .key { text-decoration: underline; text-underline-offset: 6px; font-size: 32px; }
+  .cta { margin-top: auto; margin-bottom: 150px; padding: 34px 40px; border: 3px solid #3b82f6; border-radius: 12px; font-size: 36px; line-height: 1.3; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- 1. Cover -->
+<section class="slide navy cover">
+  <div class="crumb">Deep dive · AI Platforms</div>
+  <h1>Prompt caching on self&#8209;hosted LLMs</h1>
+  <div class="rule"></div>
+  <p class="dek">How does it save GPUs? How do you measure what it saved? Can one team's prompts leak to another? Does it change the answers?</p>
+  <div class="foot"><span class="swipe">Swipe →</span><span class="mark">J8Q LABS</span></div>
+</section>
+
+<!-- 2. The KV cache -->
+<section class="slide">
+  <div class="crumb">How the cache works</div>
+  <h2>Every token leaves a key and a value in GPU memory</h2>
+  <p>The <b>KV cache</b> stores each token's key and value so the model doesn't recompute them. It grows with every token.</p>
+  <img class="chart" src="../../src/assets/p/prompt-caching-self-hosted-llms/kv-growth.png" alt="At 128,000 tokens, one conversation's cache can outgrow the 55 GB model itself">
+  <div class="foot"><span></span><span class="mark">J8Q LABS</span></div>
+</section>
+
+<!-- 3. What prompt caching is -->
+<section class="slide">
+  <div class="crumb">How the cache works</div>
+  <h2>Prompt caching reuses the work of reading a prompt</h2>
+  <p>A model reads the whole prompt once, then writes the answer one token at a time. If a new request starts with the same tokens as an earlier one, vLLM reuses their stored keys and values. Only the new tokens cost compute.</p>
+  <div class="row-label">Request 1</div>
+  <div class="blocks">
+    <div class="blk miss" style="flex:3">System prompt</div>
+    <div class="blk miss" style="flex:3">Shared documents</div>
+    <div class="blk miss" style="flex:1.6">Question A</div>
+  </div>
+  <div class="row-label">Request 2, same start</div>
+  <div class="blocks">
+    <div class="blk hit" style="flex:3">System prompt</div>
+    <div class="blk hit" style="flex:3">Shared documents</div>
+    <div class="blk miss" style="flex:1.6">Question B</div>
+  </div>
+  <div class="blk-note"><span class="key">Blue: served from cache.</span> <span style="color:var(--orange);font-weight:600">Orange: computed.</span></div>
+  <p style="margin-top:40px">Writing the answer costs the same either way. <span class="key">The saving grows with how much context repeats.</span> vLLM turns prefix caching on by default.</p>
+  <div class="foot"><span></span><span class="mark">J8Q LABS</span></div>
+</section>
+
+<!-- 4. Prompt layout -->
+<section class="slide">
+  <div class="crumb">Where caching pays off</div>
+  <h2>Agents, RAG and long chats gain the most</h2>
+  <p>A match must be exact from the first token, so <span class="key">put static content first, dynamic content last.</span></p>
+  <img class="chart" src="../../src/assets/p/prompt-caching-self-hosted-llms/prompt-layout.png" alt="Put the static part first: one changing token at the top makes the rest uncacheable">
+  <div class="foot"><span></span><span class="mark">J8Q LABS</span></div>
+</section>
+
+<!-- 6. Routing -->
+<section class="slide">
+  <div class="crumb">Where caching pays off</div>
+  <h2>Round-robin routing throws cache hits away</h2>
+  <p>Each vLLM instance keeps its own cache, so spreading repeats across replicas makes them miss. <span class="key">Route each request to the replica that holds its prefix.</span></p>
+  <img class="chart" src="images/routing.png" alt="Each replica keeps its own cache, so round robin throws hits away">
+  <div class="foot"><span></span><span class="mark">J8Q LABS</span></div>
+</section>
+
+<!-- 7. Measuring -->
+<section class="slide">
+  <div class="crumb">Measuring the saving</div>
+  <h2>Report capacity saved, not just hit rate</h2>
+  <p><span class="key">Replay a week of traffic, cache on then off,</span> and count requests per GPU-hour within the latency target.</p>
+  <img class="chart" src="../../src/assets/p/prompt-caching-self-hosted-llms/dashboard.png" alt="One dashboard tells a VP whether caching is freeing GPUs">
+  <div class="foot"><span></span><span class="mark">J8Q LABS</span></div>
+</section>
+
+<!-- 10. Dedicated instances -->
+<section class="slide">
+  <div class="crumb">Keeping teams apart</div>
+  <h2>Anyone on the server can read its memory, a regulatory risk</h2>
+  <p>vLLM doesn't isolate tenants on a shared server, and cached keys and values can be turned back into prompts. <span class="key">Sensitive workloads need their own instance.</span></p>
+  <img class="chart" src="../../src/assets/p/prompt-caching-self-hosted-llms/dedicated-instances.png" alt="Sensitive teams get their own vLLM instance; the rest can share one">
+  <div class="foot"><span>Sources: vLLM security guide; Shadow in the Cache, NDSS 2026</span><span class="mark">J8Q LABS</span></div>
+</section>
+
+<!-- 12. Checklist and CTA -->
+<section class="slide navy">
+  <div class="crumb">Conclusion</div>
+  <h2>Caching is likely on already. <span class="key">The setup around it is what's missing.</span></h2>
+  <ol class="steps">
+    <li>Keep in-GPU prefix caching on by default, with a secret salt per team.</li>
+    <li>Publish a one-page prompt guide: static first, dynamic last.</li>
+    <li>Route by prefix once you run more than one replica.</li>
+    <li>Report capacity saved, next to hit rate per team.</li>
+    <li>Give sensitive workloads a dedicated instance.</li>
+  </ol>
+  <a class="cta" href="https://j8q.dev/p/prompt-caching-self-hosted-llms/">The full deep dive, with sources:<br><span class="key">j8q.dev/p/prompt-caching-self-hosted-llms</span></a>
+  <div class="foot"><span></span><span class="mark">J8Q LABS</span></div>
+</section>
+
+<script>
+  // Progress, top right of every slide: "1 / 8".
+  const slides = document.querySelectorAll('.slide');
+  slides.forEach((el, i) => {
+    const tag = document.createElement('div');
+    tag.className = 'progress';
+    tag.textContent = `${i + 1} / ${slides.length}`;
+    el.appendChild(tag);
+  });
+  // Preview one slide: open the file with #3 to show only slide 3.
+  const n = parseInt(location.hash.slice(1), 10);
+  if (n) document.querySelectorAll('.slide').forEach((el, i) => { if (i !== n - 1) el.remove(); });
+</script>
+</body>
+</html>
