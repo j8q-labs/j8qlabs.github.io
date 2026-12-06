@@ -53,10 +53,6 @@ section: deep-dives
                     {%- endif %}
                     {{ document.cta }}
                 </a>
-                {%- if document.alternates %}
-                <p class="alt-formats">Also available as
-                    {%- for alt in document.alternates %} <a href="{{ alt.href }}">{{ alt.label }}</a>{% if not loop.last %}{% if loop.revindex == 2 %} or{% else %},{% endif %}{% endif %}{% endfor %}.</p>
-                {%- endif %}
             </div>
         </div>
         {%- endif %}

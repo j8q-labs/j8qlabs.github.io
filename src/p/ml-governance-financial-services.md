@@ -22,9 +22,6 @@ document:
   format: Web page
   cta: Read the deep dive
   download: false
-  alternates:
-    - label: Markdown
-      href: /reports/ml-governance-whitepaper.md
 ---
 A machine learning team can build a credit or fraud model in weeks. At a bank, that model then waits in a validation queue, often for months, because Federal Reserve guidance (SR 11-7) and internal model risk policies require independent validation before it makes a material decision.
 

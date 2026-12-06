@@ -22,11 +22,6 @@ document:
   format: PDF
   cta: Download the deep dive (PDF)
   download: true
-  alternates:
-    - label: Markdown
-      href: /reports/data_arch_report.md
-    - label: Word
-      href: /reports/data_arch_report.docx
 ---
 Most enterprise AI work started in the cloud, because the cloud made experiments cheap. Production is a different bill. Egress fees and consumption pricing make the cost of a busy data layer hard to forecast, and regulated data often can't leave the building in the first place.
 
