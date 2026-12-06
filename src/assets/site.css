@@ -1024,6 +1024,20 @@ section h2 .accent {
     transform: translateY(-1px);
 }
 
+.form-error {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid #ef4444;
+    border-radius: 8px;
+    color: #fca5a5;
+    font-size: 0.95rem;
+}
+
+.form-error[hidden] {
+    display: none;
+}
+
 .form-success {
     display: flex;
     align-items: center;
