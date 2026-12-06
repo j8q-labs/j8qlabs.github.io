@@ -24,7 +24,7 @@ Add a topic by adding an entry to that file. A topic gets a tab and a page at `/
 | `/topics/<slug>/` | The deep dives in one topic |
 | `/p/<slug>/` | One post |
 | `/archive/` | Every post, newest first |
-| `/work-with-us/` | What the lab sells, its practice areas, the contact form |
+| `/work-with-us/` | Six areas where the lab can help, and the contact form |
 | `/tools/` | deletionreceipt, Sentinel, ResearcherHub |
 | `/about/` | The home page's headline and summary, the four topics, what we publish, who writes it, the disclaimer |
 
