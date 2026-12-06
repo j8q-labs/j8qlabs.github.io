@@ -1,4 +1,4 @@
-How many GPU-hours does prompt-caching save your team each month? Do your dashboards track the GPU-hours your platform decisions save?
+How many GPU-hours does prompt-caching save your team each month? Do platform dashboards track the GPU-hours your platform decisions save?
 
 For example, a routine upgrade to v0.34 of vLLM (the open-source inference engine), released 16 November, would increase the cache block size from 16 to 64. Bigger blocks make the cache cheaper to manage and faster to read, but short prompts hit the cache less frequently. When prompts miss the cache, your GPUs redo work they used to skip. Learn more in our deep dive here in the comments.
 
