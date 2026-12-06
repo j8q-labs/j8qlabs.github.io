@@ -161,30 +161,47 @@
     }
 
     /* -------------------------------------------------------- Contact form */
+    // Contact form: post through FormSubmit's AJAX endpoint and show
+    // "Message sent." only when FormSubmit says it accepted the message.
+    // Without JavaScript the form posts to its plain action URL instead.
     var contactForm = document.querySelector('.contact-form');
     if (contactForm) {
+        var errorMsg = document.createElement('p');
+        errorMsg.className = 'form-error';
+        errorMsg.setAttribute('role', 'alert');
+        errorMsg.hidden = true;
+        contactForm.appendChild(errorMsg);
+
         contactForm.addEventListener('submit', async function (e) {
             e.preventDefault();
-            const form = e.target;
-            const button = form.querySelector('.submit-button');
-            const successMsg = form.querySelector('.form-success');
+            var form = e.target;
+            var button = form.querySelector('.submit-button');
+            var successMsg = form.querySelector('.form-success');
+            var ajaxUrl = form.action.replace('://formsubmit.co/', '://formsubmit.co/ajax/');
 
+            errorMsg.hidden = true;
             button.textContent = 'Sending...';
             button.disabled = true;
 
             try {
-                await fetch(form.action, {
+                var response = await fetch(ajaxUrl, {
                     method: 'POST',
                     body: new FormData(form),
                     headers: { 'Accept': 'application/json' }
                 });
+                var data = await response.json().catch(function () { return {}; });
+                if (!response.ok || String(data.success) !== 'true') {
+                    throw new Error(data.message || ('FormSubmit returned HTTP ' + response.status));
+                }
                 form.reset();
                 button.style.display = 'none';
                 successMsg.style.display = 'flex';
             } catch (error) {
+                console.error('Contact form not sent:', error);
                 button.textContent = 'Send Message';
                 button.disabled = false;
-                alert('Something went wrong. Please try again.');
+                errorMsg.textContent = "The message wasn't sent. Please try again in a few minutes.";
+                errorMsg.hidden = false;
             }
         });
     }
