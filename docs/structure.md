@@ -25,7 +25,7 @@ Add a topic by adding an entry to that file. A topic gets a tab and a page at `/
 | `/p/<slug>/` | One post |
 | `/archive/` | Every post, newest first |
 | `/expertise/` | Six areas of expertise, and the contact form |
-| `/about/` | The home page's headline and summary, the four topics, what we publish, who writes it, the disclaimer |
+| `/about/` | The home page's headline and summary, the four topics, what J8Q Labs publishes, who writes it, the disclaimer |
 
 The product pages for deletionreceipt, ResearcherHub and Sentinel stay live at their old URLs (`/products/deletionreceipt/`, `/products/researcherhub/`, `/sentinel/`), but the navigation no longer links to them. A tools section is left for a later pull request. `/reports/` redirects to `/deep-dives/`, and the report files stay at their old paths under `/reports/`.
 
@@ -77,7 +77,7 @@ Put the PDF in `src/reports/`. Then run `npm test`, which builds the site and ch
 A deep dive is a PDF deck that answers one question. It runs to three or four chapters and about 25 slides in 16:9, a size that fits 10 to 15 hours of work a week.
 
 1. **Cover.** The question as the title, on navy (`#151c28`), with a short blue (`#3b82f6`) rule under it and the small "J8Q Labs" wordmark in one corner.
-2. **"What we'll cover."** One row per chapter: number, the chapter's claim, one line on what it covers, page number. Each chapter title is a claim with a number in it, so the titles read in order summarise the whole argument. These rows become the post's "What this deep dive covers" list.
+2. **"What this deck covers."** One row per chapter: number, the chapter's claim, one line on what it covers, page number. Each chapter title is a claim with a number in it, so the titles read in order summarise the whole argument. These rows become the post's "What this deep dive covers" list.
 3. **Chapter dividers.** Navy, the chapter number and claim, and the J8Q Labs motif: the grid from the site's hero and covers, with a blue glow.
 4. **Content slides.** A breadcrumb at the top ("Chapter 2: …"), a headline that states the slide's claim in a full sentence, one key sentence in blue, and a source line at the foot naming each source as a link. Use one of four layouts:
    - text on the left, one chart on the right, the chart titled in a full sentence with its own source note;
@@ -91,7 +91,7 @@ A deep dive is a PDF deck that answers one question. It runs to three or four ch
 **How the deck argues:**
 
 - Make big numbers concrete by comparing them with something the reader knows, such as homes powered or a famous public project.
-- Separate fact from reasoning. Say which part of a scenario follows a named forecaster and which is our own reasoning, and flag where sources disagree.
+- Separate fact from reasoning. Say which part of a scenario follows a named forecaster and which is the author's own reasoning, and flag where sources disagree.
 - Define each technical term in the sentence that first uses it.
 
 **How it looks:** Inter throughout. Navy and off-white backgrounds, grey for comparison bars, blue as the only accent, used sparingly. No photographs, only charts, tables and stat cards. The wordmark stays small and in one fixed place, on the cover and the dividers, so the brand shows through the colour and the motif rather than a large logo.
@@ -99,6 +99,8 @@ A deep dive is a PDF deck that answers one question. It runs to three or four ch
 ## Voice and byline
 
 Research reads as one person's considered view, with the lab vouching for it. Every post carries the author's byline, and a post may end with a short personal sign-off. A named author earns trust that an unnamed lab doesn't get. The author's name lives in `src/_data/site.json`.
+
+The site, the decks and the LinkedIn page never say "we", "our" or "us" for J8Q Labs. J8Q Labs is one person, so "we" would suggest a team that doesn't exist. Name J8Q Labs or the author where a subject is needed, or write headings that need no pronoun ("Four topics", "Expertise"). A reader's own voice, as in a question the reader asks, can still say "we".
 
 ## What the site leaves out
 
