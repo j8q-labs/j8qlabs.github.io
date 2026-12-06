@@ -1,0 +1,78 @@
+---
+layout: layouts/base.njk
+ogType: article
+section: deep-dives
+---
+{%- from "partials/card.njk" import card -%}
+{%- set label = "Deep Dive" if type == "deep-dive" else "Brief" -%}
+<article class="post">
+    <header class="post-header">
+        <div class="container-narrow">
+            <p class="post-meta">
+                <a href="/deep-dives/" class="post-label">{{ label }}</a>
+                <a href="/topics/{{ topic }}/">{{ topic | topicName(topics) }}</a>
+            </p>
+            <h1>{{ title }}</h1>
+            {%- if dek %}
+            <p class="post-dek">{{ dek }}</p>
+            {%- endif %}
+            <p class="byline">
+                By {{ site.name }}
+                <span aria-hidden="true">/</span>
+                <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>
+                <span aria-hidden="true">/</span>
+                {{ content | readMinutes(readFrom) }} min read
+            </p>
+        </div>
+    </header>
+
+    <div class="container-narrow post-body">
+{{ content | safe }}
+
+        {%- if covers %}
+        <h2>What this {{ "deep dive" if type == "deep-dive" else "brief" }} covers</h2>
+        <ul class="covers">
+            {%- for item in covers %}
+            <li><strong>{{ item.title }}.</strong> {{ item.text }}</li>
+            {%- endfor %}
+        </ul>
+        {%- endif %}
+
+        {%- if document %}
+        <div class="deck-block">
+            <div class="deck-cover" aria-hidden="true">
+                <span class="post-cover-topic">{{ topic | topicName(topics) }}</span>
+                <span class="post-cover-title">{{ document.title or title }}</span>
+                <span class="deck-cover-mark">{{ site.name }}</span>
+            </div>
+            <div class="deck-text">
+                <p class="deck-kicker">The full {{ "deep dive" if type == "deep-dive" else "piece" }} · {{ document.format }}</p>
+                <a href="{{ document.href }}" class="download-button"{% if document.download %} download{% endif %}>
+                    {%- if document.download %}
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                    {%- endif %}
+                    {{ document.cta }}
+                </a>
+            </div>
+        </div>
+        {%- endif %}
+
+        <p class="post-disclaimer"><strong>Disclaimer:</strong> {{ site.disclaimer }}</p>
+    </div>
+</article>
+
+
+{%- set others = collections.posts | except(page.url) %}
+{%- if others.length %}
+<section aria-labelledby="keep-reading-heading">
+    <div class="container">
+        <h2 id="keep-reading-heading">Keep reading</h2>
+        <div class="post-grid">
+            {%- for post in others.slice(0, 3) %}
+            {{ card(post, topics) }}
+            {%- endfor %}
+        </div>
+        <p class="view-more"><a href="/archive/">View all posts →</a></p>
+    </div>
+</section>
+{%- endif %}

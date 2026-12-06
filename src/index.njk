@@ -1,0 +1,53 @@
+---
+layout: layouts/base.njk
+hero: true
+---
+{%- from "partials/card.njk" import card -%}
+{%- set deepDives = collections.posts | byType("deep-dive") -%}
+        <section class="hero" aria-labelledby="hero-heading">
+            <div class="container">
+                <h1 id="hero-heading">{{ site.headline }} <span class="accent">{{ site.headlineAccent }}</span></h1>
+                <p class="value-prop">{{ site.explainer }}</p>
+                <div class="hero-ctas">
+                    <a href="/deep-dives/" class="cta-button">Read the deep dives</a>
+                    <a href="/expertise/" class="cta-secondary">Expertise</a>
+                </div>
+                <!-- GAP: subscriber count — intentionally omitted.
+                     No verified public number exists. See GAPS.md. -->
+            </div>
+        </section>
+
+        {%- if collections.posts.length %}
+        <section aria-labelledby="latest-heading">
+            <div class="container">
+                <h2 id="latest-heading">Latest</h2>
+                {{ card(collections.posts[0], topics, true) }}
+                {%- if collections.posts.length > 1 %}
+                <div class="post-grid">
+                    {%- for post in collections.posts.slice(1, 7) %}
+                    {{ card(post, topics) }}
+                    {%- endfor %}
+                </div>
+                {%- endif %}
+                <p class="view-more"><a href="/archive/">View all posts →</a></p>
+            </div>
+        </section>
+        {%- endif %}
+
+        <section aria-labelledby="topics-heading">
+            <div class="container">
+                <h2 id="topics-heading">Four <span class="accent">topics.</span></h2>
+                <p class="section-intro">{{ site.topicsIntro }}</p>
+                <div class="topic-grid">
+                    {%- for topic in topics %}
+                    {%- set count = (collections.posts | byTopic(topic.slug)).length %}
+                    <div class="capability-card topic-card">
+                        <h3>{% if count %}<a href="/topics/{{ topic.slug }}/">{{ topic.name }}</a>{% else %}{{ topic.name }}{% endif %}</h3>
+                        <p>{{ topic.summary }}</p>
+                        <p class="topic-count">{% if count %}{{ count }} {{ "post" if count == 1 else "posts" }}{% else %}First piece coming{% endif %}</p>
+                    </div>
+                    {%- endfor %}
+                </div>
+            </div>
+        </section>
+

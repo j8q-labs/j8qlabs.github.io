@@ -1,0 +1,49 @@
+---
+layout: "layouts/base.njk"
+title: "Page not found"
+description: "That page doesn't exist on j8q.dev."
+permalink: "/404.html"
+noindex: true
+pageStyle: |
+          .notfound {
+              padding: 96px 0 120px;
+              text-align: center;
+              border-top: none;
+          }
+
+          .notfound .code {
+              font-family: 'SF Mono', 'Monaco', 'Menlo', ui-monospace, monospace;
+              font-size: 4rem;
+              font-weight: 700;
+              color: var(--accent);
+              letter-spacing: 0.05em;
+              margin-bottom: 8px;
+          }
+
+          .notfound h1 {
+              font-size: 1.75rem;
+              font-weight: 700;
+              letter-spacing: -0.01em;
+              margin-bottom: 16px;
+          }
+
+          .notfound p {
+              color: var(--text-secondary);
+              max-width: 480px;
+              margin: 0 auto 32px;
+          }
+---
+        <section class="notfound">
+            <div class="container">
+                <p class="code" aria-hidden="true">404</p>
+                <h1>That page doesn't exist.</h1>
+                <p>
+                    Maybe it moved, maybe it never shipped. Either way, everything
+                    that does exist is one click from here.
+                </p>
+                <div class="hero-ctas">
+                    <a href="/" class="cta-button">Back to home</a>
+                    <a href="/deep-dives/" class="cta-secondary">Read the deep dives</a>
+                </div>
+            </div>
+        </section>

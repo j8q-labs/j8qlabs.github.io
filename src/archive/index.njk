@@ -1,0 +1,25 @@
+---
+layout: layouts/base.njk
+title: Archive
+description: Every deep dive from J8Q Labs Research, newest first.
+---
+        <section class="page-hero" aria-labelledby="page-heading">
+            <div class="container">
+                <h1 id="page-heading">Archive<span class="accent">.</span></h1>
+                <p>Every deep dive, newest first.</p>
+            </div>
+        </section>
+
+        <section class="no-rule listing">
+            <div class="container">
+                <ol class="archive-list">
+                    {%- for post in collections.posts %}
+                    <li>
+                        <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
+                        <span class="post-label">{{ "Deep Dive" if post.data.type == "deep-dive" else "Brief" }}</span>
+                        <a href="{{ post.data.externalUrl or post.url }}"{% if post.data.externalUrl %} target="_blank" rel="noopener"{% endif %}>{{ post.data.title }}</a>
+                    </li>
+                    {%- endfor %}
+                </ol>
+            </div>
+        </section>

@@ -1,0 +1,30 @@
+{#- A post card. `featured` makes it the large card at the top of a list.
+    A brief published elsewhere links there (`externalUrl`); everything
+    else links to its page on this site. -#}
+{%- macro card(post, topics, featured=false) -%}
+{%- set href = post.data.externalUrl or post.url -%}
+{%- set external = post.data.externalUrl -%}
+{%- set label = "Deep Dive" if post.data.type == "deep-dive" else "Brief" -%}
+<article class="post-card{% if featured %} featured{% endif %}">
+    <a href="{{ href }}" class="post-card-link"{% if external %} target="_blank" rel="noopener"{% endif %}>
+        <div class="post-cover" aria-hidden="true">
+            <span class="post-cover-topic">{{ label }}</span>
+            <span class="post-cover-title">{{ post.data.topic | topicName(topics) }}</span>
+        </div>
+        <div class="post-card-body">
+            <p class="post-meta">
+                <span class="post-label">{{ label }}</span>
+                <span>{{ post.data.topic | topicName(topics) }}</span>
+            </p>
+            <h3>{{ post.data.title }}</h3>
+            {%- if post.data.dek %}
+            <p class="post-dek">{{ post.data.dek }}</p>
+            {%- endif %}
+            <p class="post-meta">
+                <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
+                <span>{{ post.content | readMinutes(post.data.readFrom) }} min read</span>
+            </p>
+        </div>
+    </a>
+</article>
+{%- endmacro -%}

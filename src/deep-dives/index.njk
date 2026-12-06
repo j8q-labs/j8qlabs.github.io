@@ -1,0 +1,25 @@
+---
+layout: layouts/base.njk
+title: Deep Dives
+description: Long-form research on AI platforms, agents in production, vertical integration and data compliance. Free to read and download.
+section: deep-dives
+---
+{%- from "partials/card.njk" import card -%}
+{%- set deepDives = collections.posts | byType("deep-dive") -%}
+        <section class="page-hero" aria-labelledby="page-heading">
+            <div class="container">
+                <h1 id="page-heading">Deep Dives<span class="accent">.</span></h1>
+                <p>Long-form research, each built around one question. Every deep dive is free to read and download, with no email gate.</p>
+            </div>
+        </section>
+
+        <section class="no-rule listing">
+            <div class="container">
+                {% include "partials/topic-tabs.njk" %}
+                <div class="post-grid">
+                    {%- for post in deepDives %}
+                    {{ card(post, topics) }}
+                    {%- endfor %}
+                </div>
+            </div>
+        </section>

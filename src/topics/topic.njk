@@ -1,0 +1,32 @@
+---
+layout: layouts/base.njk
+section: deep-dives
+pagination:
+  data: collections.activeTopics
+  size: 1
+  alias: topic
+permalink: "/topics/{{ topic.slug }}/"
+eleventyComputed:
+  title: "{{ topic.name }}"
+  description: "{{ topic.summary }}"
+  activeTopic: "{{ topic.slug }}"
+---
+{%- from "partials/card.njk" import card -%}
+        <section class="page-hero" aria-labelledby="page-heading">
+            <div class="container">
+                <p class="page-kicker"><a href="/deep-dives/">Deep Dives</a></p>
+                <h1 id="page-heading">{{ topic.name }}<span class="accent">.</span></h1>
+                <p>{{ topic.summary }}</p>
+            </div>
+        </section>
+
+        <section class="no-rule listing">
+            <div class="container">
+                {% include "partials/topic-tabs.njk" %}
+                <div class="post-grid">
+                    {%- for post in collections.posts | byTopic(topic.slug) %}
+                    {{ card(post, topics) }}
+                    {%- endfor %}
+                </div>
+            </div>
+        </section>

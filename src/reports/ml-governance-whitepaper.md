@@ -1,7 +1,7 @@
 # ML Governance for Financial Services
 ## A Guide to Compliance-Ready Machine Learning Architecture
 
-**j8q labs** | Hybrid AI Infrastructure for Regulated Enterprises
+**J8Q Labs** | Hybrid AI Infrastructure for Regulated Enterprises
 
 ---
 
@@ -164,7 +164,7 @@ With standardized, complete validation packets, the validation team can work mor
 
 ### 3.4 The "Validation Handshake" Pattern
 
-At the heart of Compliance Orchestration is a pattern we call the **Validation Handshake**:
+At the heart of Compliance Orchestration is a pattern called the **Validation Handshake**:
 
 1. **Pipeline Freeze**: When a model is ready for deployment, the CI/CD pipeline pauses. It does not continue to production.
 
@@ -705,13 +705,13 @@ Every state change is logged with:
 
 ---
 
-## 10. About j8q labs
+## 10. About J8Q Labs
 
-j8q labs builds hybrid AI infrastructure for regulated enterprises. We help financial services organizations deploy ML systems that satisfy both engineering excellence and regulatory requirements.
+J8Q Labs researches and builds hybrid AI infrastructure for regulated enterprises, so that financial services organizations can deploy ML systems that satisfy both engineering and regulatory requirements.
 
 ### Sentinel: ML Governance Platform
 
-**Sentinel** is our ML governance platform that implements the Compliance Orchestration pattern described in this whitepaper.
+**Sentinel** is J8Q Labs' ML governance platform, which implements the Compliance Orchestration pattern described in this whitepaper.
 
 **Key capabilities**:
 
@@ -725,9 +725,9 @@ j8q labs builds hybrid AI infrastructure for regulated enterprises. We help fina
 
 - **Integration Flexibility**: Works with your existing ML infrastructure—cloud, on-premise, or hybrid deployments.
 
-### Our Approach
+### The Approach
 
-We believe governance should accelerate ML delivery, not slow it down. By automating compliance artifacts and embedding governance into CI/CD pipelines, Sentinel helps organizations:
+Governance should accelerate ML delivery, not slow it down. By automating compliance artifacts and embedding governance into CI/CD pipelines, Sentinel helps organizations:
 
 - **Reduce validation cycle times** from months to weeks
 - **Eliminate back-and-forth** between ML teams and validators
@@ -738,13 +738,13 @@ We believe governance should accelerate ML delivery, not slow it down. By automa
 
 **Website**: [j8q.dev](https://j8q.dev)
 
-**Email**: hello@j8q.dev
+**Contact**: [j8q.dev/expertise](https://j8q.dev/expertise/#contact)
 
-**LinkedIn**: [j8q labs](https://linkedin.com/company/j8qlabs)
+**LinkedIn**: [J8Q Labs](https://www.linkedin.com/company/j8q-labs)
 
-We work with ML platform teams, risk and compliance officers, and engineering leaders at financial services organizations. If the challenges described in this whitepaper resonate with your experience, we'd welcome a conversation.
+J8Q Labs works with ML platform teams, risk and compliance officers, and engineering leaders at financial services organizations. Questions about this whitepaper are welcome through the contact form.
 
 ---
 
-*This whitepaper is published by j8q labs. For the latest version and related resources, visit [j8q.dev](https://j8q.dev).*
+*This whitepaper is published by J8Q Labs. For the latest version and related resources, visit [j8q.dev](https://j8q.dev).*
 
