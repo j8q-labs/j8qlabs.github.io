@@ -1,0 +1,11 @@
+{#- The sign-up block. Set `subscribeHeading` and `subscribeText` before
+    including it to change the wording. -#}
+<section class="newsletter" aria-labelledby="subscribe-heading">
+    <div class="container-narrow">
+        <h2 id="subscribe-heading">{{ subscribeHeading or "Get the next deep dive by email." }}</h2>
+        <p>{{ subscribeText or "A short brief every week on AI platforms, agents in production, vertical integration and data compliance, and an email when each deep dive comes out. Free." }}</p>
+        <div class="substack-embed">
+            <iframe title="Subscribe to {{ site.name }}" src="{{ site.substackEmbed }}" width="480" height="150" style="border:1px solid #333; background:#1a2332; border-radius: 8px;" frameborder="0" scrolling="no"></iframe>
+        </div>
+    </div>
+</section>

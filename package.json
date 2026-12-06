@@ -1,0 +1,19 @@
+{
+  "name": "j8qlabs-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "j8q.dev — j8q labs research, built with Eleventy.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "check": "node scripts/check-links.mjs _site",
+    "test": "npm run build && npm run check"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8"
+  }
+}

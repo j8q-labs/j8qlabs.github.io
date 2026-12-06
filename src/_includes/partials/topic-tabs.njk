@@ -1,0 +1,9 @@
+{#- Tabs for the topics that have posts. `activeTopic` marks the current one. -#}
+{%- if collections.activeTopics.length > 1 %}
+<nav class="topic-tabs" aria-label="Topics">
+    <a href="/deep-dives/"{% if not activeTopic %} aria-current="page"{% endif %}>All</a>
+    {%- for topic in collections.activeTopics %}
+    <a href="/topics/{{ topic.slug }}/"{% if activeTopic == topic.slug %} aria-current="page"{% endif %}>{{ topic.name }}</a>
+    {%- endfor %}
+</nav>
+{%- endif %}

@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "ai-platforms",
+    "name": "AI Platforms",
+    "summary": "How companies build and run the platform under their AI: compute, GPU scheduling, data layers, on-prem, cloud and hybrid."
+  },
+  {
+    "slug": "agents-in-production",
+    "name": "Agents in Production",
+    "summary": "Why AI agents fail once real users and real money depend on them, and what keeps them reliable."
+  },
+  {
+    "slug": "vertical-integration",
+    "name": "Vertical Integration",
+    "summary": "Which layers of the AI stack a company should own, so the layer below doesn't absorb it."
+  },
+  {
+    "slug": "data-and-compliance",
+    "name": "Data & Compliance",
+    "summary": "Data governance, lineage, erasure and audit evidence in regulated industries."
+  }
+]

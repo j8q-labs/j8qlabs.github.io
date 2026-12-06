@@ -1,0 +1,104 @@
+---
+layout: layouts/base.njk
+title: Work with us
+description: Help with AI platform architecture, readiness reviews for AI agents and ML pipelines, and technical due diligence on AI companies.
+section: work-with-us
+---
+        <section class="page-hero" aria-labelledby="page-heading">
+            <div class="container">
+                <h1 id="page-heading">Work with <span class="accent">us.</span></h1>
+                <p>The research comes from hands-on work. The same work is available to your team, for the platform under your AI, the agents and models on top of it, and the evidence your regulators ask for.</p>
+            </div>
+        </section>
+
+        <section class="no-rule" aria-labelledby="help-heading">
+            <div class="container">
+                <h2 id="help-heading">How we can help.</h2>
+                <div class="offer-grid">
+                    <div class="capability-card">
+                        <p class="tool-status">For platform and data teams</p>
+                        <h3>AI platform architecture</h3>
+                        <p>Design or review of an AI platform that runs on-premises, in the cloud or both: GPU scheduling, the data layer, and the path from research to production.</p>
+                    </div>
+                    <div class="capability-card">
+                        <p class="tool-status">For AI vendors and risk teams</p>
+                        <h3>Readiness review for agents and models</h3>
+                        <p>An independent review of one agent or ML pipeline, before or after it goes live, with a written report your customer's or your own risk team can use.</p>
+                    </div>
+                    <div class="capability-card">
+                        <p class="tool-status">For investors</p>
+                        <h3>Technical due diligence</h3>
+                        <p>A look under the hood of an AI company: what it owns, what it rents from the layer below, and what would break at scale.</p>
+                    </div>
+                </div>
+                <!-- GAP: case studies with metrics — intentionally omitted. Requires
+                     publishable client engagements with verified numbers and written
+                     consent; none exist. See GAPS.md. -->
+            </div>
+        </section>
+
+        <section aria-labelledby="capabilities-heading">
+            <div class="container">
+                <h2 id="capabilities-heading">What the lab <span class="accent">has built.</span></h2>
+                <p class="section-intro">Six areas of practice, all of them done in production, none of them aspirational.</p>
+                <div class="capability-grid">
+                    <div class="capability-card">
+                        <h3>Hybrid &amp; on-prem AI platforms</h3>
+                        <p>Architecture for AI platforms that run on-prem, in cloud, or both, under enterprise constraints.</p>
+                    </div>
+                    <div class="capability-card">
+                        <h3>GPU scheduling &amp; orchestration</h3>
+                        <p>Job submission, queue visibility, and environment management on Run:AI, KAI Scheduler, and Slurm.</p>
+                    </div>
+                    <div class="capability-card">
+                        <h3>ML governance &amp; audit evidence</h3>
+                        <p>Model versioning, approval workflows, and audit trails that satisfy regulators.</p>
+                    </div>
+                    <div class="capability-card">
+                        <h3>Lakehouse &amp; data-layer architecture</h3>
+                        <p>Open-source AI data layers, from OLTP systems through feature stores and governance.</p>
+                    </div>
+                    <div class="capability-card">
+                        <h3>Compliance workflows</h3>
+                        <p>Compliance-ready ML deployment for regulated industries: lineage, immutable logs, audit packages.</p>
+                    </div>
+                    <div class="capability-card">
+                        <h3>Open-source tooling</h3>
+                        <p>MIT-licensed tools for platform teams, developed in the open on GitHub.</p>
+                    </div>
+                </div>
+                <!-- GAP: partner badges (AWS/Azure/Databricks tiers) — intentionally omitted.
+                     j8q labs holds no partner certifications; vendor logos would imply
+                     endorsement. See GAPS.md. -->
+                <!-- GAP: testimonials — intentionally omitted. Requires ≥2 attributable client
+                     quotes (name, title, company, written consent); none exist. See GAPS.md. -->
+            </div>
+        </section>
+
+        <section id="contact" aria-labelledby="contact-heading">
+            <div class="container-narrow">
+                <h2 id="contact-heading">Get in touch.</h2>
+                <p class="section-intro">Say what you're working on and where it's stuck. You'll get a reply from the person who would do the work.</p>
+                <form class="contact-form" action="https://formsubmit.co/{{ site.email }}" method="POST">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="you@company.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="What are you working on? How can we help?" required></textarea>
+                    </div>
+                    <input type="hidden" name="_subject" value="New contact from j8q.dev">
+                    <input type="hidden" name="_captcha" value="false">
+                    <button type="submit" class="submit-button">Send Message</button>
+                    <div class="form-success" style="display: none;">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="#22c55e" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        Message sent to {{ site.email }}
+                    </div>
+                </form>
+            </div>
+        </section>

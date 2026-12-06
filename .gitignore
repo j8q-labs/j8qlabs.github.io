@@ -1,0 +1,5 @@
+node_modules/
+_site/
+.DS_Store
+# Third-party reference material (other publishers' decks) stays local.
+docs/*.pdf
