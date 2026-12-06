@@ -10,6 +10,6 @@ Three things decide whether it pays off on your platform:
 
 In a regulated company there's a fourth: one vLLM server doesn't isolate tenants. A secret salt per team closes the timing leak between teams, but only a dedicated instance keeps sensitive prompts out of a shared server's memory.
 
-Our deep dive works through each of these with vLLM and Gemma 3 27B, with every source: [link to the page]
+Our deep dive works through each of these with vLLM and Gemma 3 27B, with every source: https://j8q.dev/p/prompt-caching-self-hosted-llms/
 
 If you run a self-hosted LLM platform: what's your cache hit rate, and do your teams share one cache? Reply, and we'll tell you the first change we'd make.
