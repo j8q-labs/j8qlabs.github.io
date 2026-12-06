@@ -1,4 +1,4 @@
-/* j8q labs — shared behavior: header scroll state, dropdown menus,
+/* J8Q Labs — shared behavior: header scroll state, dropdown menus,
    mobile drawer (with focus trap), reveal-on-scroll, contact form.
    Every page adds `js` to <html> via an inline one-liner before this loads;
    all styling that hides content is gated on that class. */

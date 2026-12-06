@@ -1,16 +1,15 @@
 {
-  "name": "j8q labs",
-  "title": "j8q labs research",
+  "name": "J8Q Labs",
+  "title": "J8Q Labs Research",
   "url": "https://j8q.dev",
   "headline": "Research on building AI",
   "headlineAccent": "that companies own.",
-  "tagline": "Research on the AI platforms companies build, run and own.",
+  "tagline": "Research on building AI that companies own.",
   "description": "Deep dives on AI platforms, agents in production, vertical integration, and data compliance in regulated industries.",
+  "topicsIntro": "Four subjects, one question running through them: which parts of its AI a company should own, and how to run them well.",
   "author": "Jawad Ateeq",
   "email": "hello@j8q.dev",
   "linkedin": "https://www.linkedin.com/company/j8q-labs",
-  "x": "https://x.com/j8qlabs",
-  "github": "https://github.com/orgs/j8q-labs/repositories",
   "analyticsId": "G-X26Z82V6J2",
   "disclaimer": "Everything published here is for education. It is not investment, legal or compliance advice. Each piece draws on public sources and the author's own work, and on nothing from any employer or client."
 }

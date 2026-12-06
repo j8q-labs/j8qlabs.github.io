@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: About
-description: What j8q labs research covers, what it publishes, and who writes it.
+description: What J8Q Labs Research covers, what it publishes, and who writes it.
 section: about
 pageStyle: |
   .what-list { list-style: none; margin: 8px 0 0; }
@@ -11,22 +11,16 @@ pageStyle: |
   .what-list strong { color: var(--text-primary); }
 ---
         <section class="page-hero" aria-labelledby="page-heading">
-            <div class="container">
-                <h1 id="page-heading">About {{ site.title }}<span class="accent">.</span></h1>
-                <p>{{ site.tagline }}</p>
+            <div class="container-narrow">
+                <h1 id="page-heading">{{ site.headline }} <span class="accent">{{ site.headlineAccent }}</span></h1>
+                <p>{{ site.description }}</p>
             </div>
         </section>
 
         <section class="no-rule prose" aria-labelledby="what-heading">
             <div class="container-narrow">
-                <h2 id="what-heading">What this is.</h2>
-                <p>
-                    Models are becoming a commodity. What a company keeps is the rest of its AI:
-                    the platform it runs on, the data under it, the workflows on top of it, and the
-                    evidence that it does what it should. j8q labs researches how companies build
-                    and own those parts, and publishes what it finds.
-                </p>
-                <p>The research covers four subjects:</p>
+                <h2 id="what-heading">What we <span class="accent">write about.</span></h2>
+                <p>{{ site.topicsIntro }}</p>
                 <ul class="what-list">
                     {%- for topic in topics %}
                     <li><strong>{{ topic.name }}.</strong> {{ topic.summary }}</li>
@@ -39,11 +33,9 @@ pageStyle: |
             <div class="container-narrow">
                 <h2 id="publish-heading">What we publish.</h2>
                 <ul class="what-list">
-                    <li><strong><a href="/briefs/">Briefs</a>, every week.</strong> A short piece on one recent event, what it shows about your own work, and one thing to check in your own system that week.</li>
-                    <li><strong><a href="/deep-dives/">Deep dives</a>, every few weeks.</strong> Long-form research built around one question, with every claim sourced. Each one is free to read and download.</li>
-                    <li><strong><a href="/tools/">Tools</a>.</strong> Open-source tools for the problems the research describes.</li>
+                    <li><strong><a href="/deep-dives/">Deep dives</a>.</strong> Long-form research built around one question, with every claim sourced. Each one is free to read and download.</li>
+                    <li><strong><a href="/tools/">Tools</a>.</strong> Open-source tools built for the problems the research describes.</li>
                 </ul>
-                <p>All of it is free to read.</p>
             </div>
         </section>
 
@@ -51,14 +43,14 @@ pageStyle: |
             <div class="container-narrow">
                 <h2 id="who-heading">Who's behind this.</h2>
                 <p>
-                    j8q labs is run by {{ site.author }}, an engineer who has built hybrid ML
+                    J8Q Labs is run by {{ site.author }}, an engineer who has built hybrid ML
                     platforms inside regulated enterprise: GPU scheduling, data layers, and the
                     governance work that comes with them. The research and the tools on this
                     site come out of that work.
                 </p>
                 <p>
                     If something here helps you, or you want a second pair of eyes on your
-                    platform, <a href="/work-with-us/#contact">get in touch</a>, or find j8q labs on
+                    platform, <a href="/work-with-us/#contact">get in touch</a>, or find J8Q Labs on
                     <a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>.
                 </p>
             </div>

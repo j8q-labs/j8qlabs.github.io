@@ -37,7 +37,7 @@ hero: true
         <section aria-labelledby="topics-heading">
             <div class="container">
                 <h2 id="topics-heading">What we <span class="accent">write about.</span></h2>
-                <p class="section-intro">Four subjects, one question running through them: which parts of its AI a company should own, and how to run them well.</p>
+                <p class="section-intro">{{ site.topicsIntro }}</p>
                 <div class="topic-grid">
                     {%- for topic in topics %}
                     {%- set count = (collections.posts | byTopic(topic.slug)).length %}

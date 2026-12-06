@@ -1,7 +1,7 @@
 # ML Governance for Financial Services
 ## A Guide to Compliance-Ready Machine Learning Architecture
 
-**j8q labs** | Hybrid AI Infrastructure for Regulated Enterprises
+**J8Q Labs** | Hybrid AI Infrastructure for Regulated Enterprises
 
 ---
 
@@ -705,9 +705,9 @@ Every state change is logged with:
 
 ---
 
-## 10. About j8q labs
+## 10. About J8Q Labs
 
-j8q labs builds hybrid AI infrastructure for regulated enterprises. We help financial services organizations deploy ML systems that satisfy both engineering excellence and regulatory requirements.
+J8Q Labs builds hybrid AI infrastructure for regulated enterprises. We help financial services organizations deploy ML systems that satisfy both engineering excellence and regulatory requirements.
 
 ### Sentinel: ML Governance Platform
 
@@ -740,11 +740,11 @@ We believe governance should accelerate ML delivery, not slow it down. By automa
 
 **Email**: hello@j8q.dev
 
-**LinkedIn**: [j8q labs](https://linkedin.com/company/j8qlabs)
+**LinkedIn**: [J8Q Labs](https://linkedin.com/company/j8qlabs)
 
 We work with ML platform teams, risk and compliance officers, and engineering leaders at financial services organizations. If the challenges described in this whitepaper resonate with your experience, we'd welcome a conversation.
 
 ---
 
-*This whitepaper is published by j8q labs. For the latest version and related resources, visit [j8q.dev](https://j8q.dev).*
+*This whitepaper is published by J8Q Labs. For the latest version and related resources, visit [j8q.dev](https://j8q.dev).*
 

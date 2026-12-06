@@ -1,4 +1,4 @@
-/* j8q labs research — styles for the publication: page heroes, post cards,
+/* J8Q Labs Research — styles for the publication: page heroes, post cards,
    topic tabs, the post page, and the footer card. Loaded after site.css on
    every page. Page-specific rules still live in each page's `pageStyle`. */
 
@@ -221,7 +221,7 @@
 }
 
 /* ------------------------------------------------- Covers (cards and deck)
-   The j8q labs motif: the hero's faint 48px grid and blue glow on navy,
+   The J8Q Labs motif: the hero's faint 48px grid and blue glow on navy,
    with the topic above and the title below. */
 .post-cover,
 .deck-cover {

@@ -27,4 +27,4 @@ A machine learning team can build a credit or fraud model in weeks. At a bank, t
 
 The delay rarely comes from the model itself. It comes from evidence: documentation, test results and audit trails that the engineering team didn't collect as it went, and that the validators then have to ask for one at a time.
 
-This deep dive describes an architecture that collects that evidence inside the pipeline, so validation starts with a complete package instead of a list of questions. It's written for ML platform engineers and for the model risk teams who review their work. The same thinking is behind [Sentinel](/sentinel/), the governance tool j8q labs is designing.
+This deep dive describes an architecture that collects that evidence inside the pipeline, so validation starts with a complete package instead of a list of questions. It's written for ML platform engineers and for the model risk teams who review their work. The same thinking is behind [Sentinel](/sentinel/), the governance tool J8Q Labs is designing.

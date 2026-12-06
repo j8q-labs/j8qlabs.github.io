@@ -2,13 +2,13 @@
   "name": "j8qlabs-site",
   "version": "1.0.0",
   "private": true,
-  "description": "j8q.dev — j8q labs research, built with Eleventy.",
+  "description": "j8q.dev \u2014 J8Q Labs Research, built with Eleventy.",
   "type": "module",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "build": "eleventy",
+    "build": "node -e \"require('node:fs').rmSync('_site',{recursive:true,force:true})\" && eleventy",
     "start": "eleventy --serve",
     "check": "node scripts/check-links.mjs _site",
     "test": "npm run build && npm run check"

@@ -1,7 +1,7 @@
 # GAPS.md — sections the reference IA has that this site deliberately does not
 
 The redesign borrows the information architecture of a staffed consultancy site
-(ravl.io). j8q labs is a one-person lab with no named clients, so several of the
+(ravl.io). J8Q Labs is a one-person lab with no named clients, so several of the
 reference site's trust-building sections cannot be filled honestly today. Each is
 omitted on purpose, marked with a `<!-- GAP: ... -->` comment at the exact place
 it would render, and tracked here with what would unblock it.
@@ -33,7 +33,7 @@ exist.
 ## 2. Client logo wall
 
 - **Reference site puts here:** a strip of client logos directly under the hero.
-- **Why we can't:** j8q labs has no publishable named clients. Logos also carry
+- **Why we can't:** J8Q Labs has no publishable named clients. Logos also carry
   trademark weight — displaying one without permission is a legal problem, not
   just an honesty problem.
 - **What would unblock it:** ≥3 clients who have (a) completed a real engagement
@@ -47,7 +47,7 @@ exist.
 
 - **Reference site puts here:** vendor partner-program badges and dedicated
   `/partners/{aws,azure,databricks,...}` pages.
-- **Why we can't:** j8q labs holds none of these certifications. Vendor logos on
+- **Why we can't:** J8Q Labs holds none of these certifications. Vendor logos on
   a marketing page imply a formal endorsement that does not exist. Note the
   distinction already practiced on the deletionreceipt page: naming Apache
   Iceberg as the tech a tool targets is fine **with** the ASF trademark
@@ -80,7 +80,7 @@ exist.
 
 - **Reference site puts here:** a grid of flip cards — photo on the front; bio,
   "what's it like to work here" Q&A, and LinkedIn on the back.
-- **Why we can't (fully):** j8q labs is one person and the current site names
+- **Why we can't (fully):** J8Q Labs is one person and the current site names
   nobody. A "team grid" of one is a flip card of one, and inventing colleagues,
   titles, or tenure is fabrication.
 - **What was done instead:** an honest first-person "Who's behind this" block on
@@ -98,7 +98,7 @@ exist.
 
 - **Reference site puts here:** a benefits grid of icon cards, employee
   testimonials, and a closing "join us" CTA on a dedicated `/careers` page.
-- **Why we can't:** j8q labs is not hiring and has no benefits program. A careers
+- **Why we can't:** J8Q Labs is not hiring and has no benefits program. A careers
   page for a company of one is set dressing.
 - **What would unblock it:** an actual open role with a real job description, and
   benefits that exist. Until then, even a "no openings right now" page adds
