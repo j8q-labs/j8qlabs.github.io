@@ -27,8 +27,8 @@ exist.
 - **What would unblock it:** at least **two** quotes, each with the quoted
   person's name, title, company, and their **written consent** to publish.
   A single quote reads as an outlier; two is the floor.
-- **Placeholder comment:** `src/work-with-us/index.njk`, after the "Areas of
-  expertise" grid, where a testimonial band would sit.
+- **Placeholder comment:** `src/expertise/index.njk`, after the grid of
+  six areas, where a testimonial band would sit.
 
 ## 2. Client logo wall
 
@@ -41,7 +41,7 @@ exist.
   worse than none.
 - **Placeholder comment:** none since the research restructure (2026-12-05).
   The home page now leads with posts, so a logo wall would go on
-  `src/work-with-us/index.njk` once it exists.
+  `src/expertise/index.njk` once it exists.
 
 ## 3. Partner badges (AWS Advanced Tier, Microsoft Solutions Partner, Databricks Partner, …)
 
@@ -57,7 +57,7 @@ exist.
   then, a plain-text "built on / works with" tech list (no logos) is the ceiling —
   the capability grid already names Run:AI, KAI Scheduler, Slurm, and Iceberg in
   exactly that spirit.
-- **Placeholder comment:** `src/work-with-us/index.njk`, end of the "Areas of expertise" grid.
+- **Placeholder comment:** `src/expertise/index.njk`, end of the grid of six areas.
 
 ## 4. Case studies with metrics
 
@@ -71,9 +71,8 @@ exist.
   writing to (a) being named or being described anonymously-but-truthfully, and
   (b) the specific numbers published. Metrics must come from the client's own
   measurements, not our estimates.
-- **Placeholder comments:** `src/work-with-us/index.njk` (after "How we can help"),
-  `src/tools/index.njk` (end of the tools), `src/products/deletionreceipt/index.html`
-  and `src/sentinel/index.html`
+- **Placeholder comments:** `src/expertise/index.njk` (after the six areas),
+  `src/products/deletionreceipt/index.html` and `src/sentinel/index.html`
   (where the reference embeds case studies into detail pages).
 
 ## 5. Leadership / team grid

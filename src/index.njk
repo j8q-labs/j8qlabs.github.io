@@ -10,7 +10,7 @@ hero: true
                 <p class="value-prop">{{ site.description }}</p>
                 <div class="hero-ctas">
                     <a href="/deep-dives/" class="cta-button">Read the deep dives</a>
-                    <a href="/work-with-us/" class="cta-secondary">Work with us</a>
+                    <a href="/expertise/" class="cta-secondary">Our expertise</a>
                 </div>
                 <!-- GAP: subscriber count — intentionally omitted.
                      No verified public number exists. See GAPS.md. -->
@@ -51,18 +51,3 @@ hero: true
             </div>
         </section>
 
-        <section aria-labelledby="tools-heading">
-            <div class="container">
-                <h2 id="tools-heading">Tools from <span class="accent">the lab.</span></h2>
-                <p class="section-intro">Open-source tools built for the problems the research describes.</p>
-                <div class="tool-grid">
-                    {%- for tool in tools %}
-                    <a class="capability-card tool-card" href="{{ tool.url }}">
-                        <p class="tool-status">{{ tool.status }}</p>
-                        <h3>{{ tool.name }}</h3>
-                        <p>{{ tool.summary }}</p>
-                    </a>
-                    {%- endfor %}
-                </div>
-            </div>
-        </section>

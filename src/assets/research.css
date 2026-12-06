@@ -411,7 +411,6 @@
 
 /* ------------------------------------------------------- Home and listings */
 .topic-grid,
-.tool-grid,
 .offer-grid {
     display: grid;
     gap: 20px;
@@ -421,7 +420,6 @@
     grid-template-columns: repeat(4, 1fr);
 }
 
-.tool-grid,
 .offer-grid {
     grid-template-columns: repeat(3, 1fr);
 }
@@ -433,7 +431,6 @@
 }
 
 @media (max-width: 800px) {
-    .tool-grid,
     .offer-grid {
         grid-template-columns: 1fr;
     }
@@ -457,26 +454,6 @@
     margin-top: 12px;
     font-size: 0.8rem !important;
     color: var(--text-muted) !important;
-}
-
-a.tool-card {
-    display: block;
-    color: inherit;
-    transition: border-color 0.2s;
-}
-
-a.tool-card:hover {
-    border-color: #3d4f5f;
-    color: inherit;
-}
-
-.tool-status {
-    font-size: 0.72rem !important;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--accent) !important;
-    margin-bottom: 8px;
 }
 
 .empty-note {

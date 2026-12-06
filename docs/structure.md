@@ -1,6 +1,6 @@
 # Site structure: J8Q Labs Research
 
-j8q.dev is a research publication first and a tool catalogue second. Its parts are deep dives built around one question, sorted into topics, and the lab's open-source tools. Email subscription and a weekly brief are left for later pull requests, so the site has no sign-up form, Subscribe button or Briefs page yet. The brand is always written "J8Q Labs". The owner set the promise, the PDF policy and the build tool on 2026-12-05.
+j8q.dev is a research publication. Its parts are deep dives built around one question, sorted into topics, and a page on the lab's expertise. Email subscription and a weekly brief are left for later pull requests, so the site has no sign-up form, Subscribe button or Briefs page yet. The brand is always written "J8Q Labs". The owner set the promise, the PDF policy and the build tool on 2026-12-05.
 
 ## The promise
 
@@ -19,18 +19,17 @@ Add a topic by adding an entry to that file. A topic gets a tab and a page at `/
 
 | URL | Page |
 |---|---|
-| `/` | Hero with the promise, the latest post as a large card, recent posts, the four topics, the tools |
+| `/` | Hero with the promise, the latest post as a large card, recent posts, the four topics |
 | `/deep-dives/` | Every deep dive, with topic tabs |
 | `/topics/<slug>/` | The deep dives in one topic |
 | `/p/<slug>/` | One post |
 | `/archive/` | Every post, newest first |
-| `/work-with-us/` | Six areas of expertise, and the contact form |
-| `/tools/` | deletionreceipt, Sentinel, ResearcherHub |
+| `/expertise/` | Six areas of expertise, and the contact form |
 | `/about/` | The home page's headline and summary, the four topics, what we publish, who writes it, the disclaimer |
 
-The product pages keep their old URLs (`/products/deletionreceipt/`, `/products/researcherhub/`, `/sentinel/`). `/reports/` redirects to `/deep-dives/`, and the report files stay at their old paths under `/reports/`.
+The product pages for deletionreceipt, ResearcherHub and Sentinel stay live at their old URLs (`/products/deletionreceipt/`, `/products/researcherhub/`, `/sentinel/`), but the navigation no longer links to them. A tools section is left for a later pull request. `/reports/` redirects to `/deep-dives/`, and the report files stay at their old paths under `/reports/`.
 
-**Navigation:** Deep Dives · Work with us · Tools (menu) · About.
+**Navigation:** Deep Dives · Expertise · About.
 
 **Footer:** Deep Dives and About, then the LinkedIn and email icons. X and GitHub links are left for later.
 

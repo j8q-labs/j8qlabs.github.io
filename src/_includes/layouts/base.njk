@@ -65,24 +65,7 @@
                 <a href="/" class="logo"><img src="/assets/logo-header.png" alt="{{ site.name }}" width="127" height="80"></a>
                 <ul class="nav-links">
                     <li><a href="/deep-dives/"{% if section == 'deep-dives' %} aria-current="page"{% endif %}>Deep Dives</a></li>
-                    <li><a href="/work-with-us/"{% if section == 'work-with-us' %} aria-current="page"{% endif %}>Work with us</a></li>
-                    <li class="nav-dropdown">
-                        <button class="nav-drop-toggle" aria-expanded="false" aria-controls="menu-tools">
-                            Tools
-                            <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg>
-                        </button>
-                        <ul class="dropdown-menu" id="menu-tools">
-                            {%- for tool in tools %}
-                            <li><a href="{{ tool.url }}">
-                                <span class="dd-label">{{ tool.name }}</span>
-                                <span class="dd-desc">{{ tool.summary }}</span>
-                            </a></li>
-                            {%- endfor %}
-                            <li><a href="/tools/">
-                                <span class="dd-label">All tools →</span>
-                            </a></li>
-                        </ul>
-                    </li>
+                    <li><a href="/expertise/"{% if section == 'expertise' %} aria-current="page"{% endif %}>Expertise</a></li>
                     <li><a href="/about/"{% if section == 'about' %} aria-current="page"{% endif %}>About</a></li>
                 </ul>
                 <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
@@ -99,19 +82,7 @@
         </button>
         <ul>
             <li><a href="/deep-dives/">Deep Dives</a></li>
-            <li><a href="/work-with-us/">Work with us</a></li>
-            <li>
-                <button class="drawer-group-toggle" aria-expanded="false" aria-controls="drawer-tools">
-                    Tools
-                    <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg>
-                </button>
-                <ul class="drawer-sub" id="drawer-tools">
-                    {%- for tool in tools %}
-                    <li><a href="{{ tool.url }}">{{ tool.name }}</a></li>
-                    {%- endfor %}
-                    <li><a href="/tools/">All tools</a></li>
-                </ul>
-            </li>
+            <li><a href="/expertise/">Expertise</a></li>
             <li><a href="/about/">About</a></li>
         </ul>
     </nav>
