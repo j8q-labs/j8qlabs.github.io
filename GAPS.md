@@ -82,16 +82,11 @@ exist.
 - **Why we can't (fully):** J8Q Labs is one person and the current site names
   nobody. A "team grid" of one is a flip card of one, and inventing colleagues,
   titles, or tenure is fabrication.
-- **What was done instead:** an honest first-person "Who's behind this" block on
-  `about/index.html` — one engineer, background stated in the same terms the site
-  already uses ("built hybrid ML platforms in regulated enterprise"), no invented
-  headcount, no title theater, LinkedIn link included.
-- **What would unblock the full version:** the founder deciding to publish their
-  name/photo/bio, and/or additional team members actually existing.
-- **Status since the research restructure (2026-12-05):** posts carry the
-  author's byline and the About page names the author, following the content
-  playbook in j8q-content-lab, where every piece is signed by the owner. A grid
-  is still omitted, because the team is one person. No placeholder comment.
+- **What was done instead:** nothing. Since 2026-12-05 the site names no
+  person: J8Q Labs is the only identity, posts are signed "By J8Q Labs", and
+  the About page has no "Who's behind this" section.
+- **What would unblock it:** additional team members actually existing, and a
+  decision to name people on the site. No placeholder comment.
 
 ## 6. Careers + benefits grid
 

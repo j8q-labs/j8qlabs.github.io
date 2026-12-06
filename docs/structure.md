@@ -25,7 +25,7 @@ Add a topic by adding an entry to that file. A topic gets a tab and a page at `/
 | `/p/<slug>/` | One post |
 | `/archive/` | Every post, newest first |
 | `/expertise/` | Six areas of expertise, and the contact form |
-| `/about/` | The home page's headline and summary, the four topics, what J8Q Labs publishes, who writes it, the disclaimer |
+| `/about/` | The home page's headline and summary, the four topics, what J8Q Labs publishes, how to get in touch, the disclaimer |
 
 The product pages for deletionreceipt, ResearcherHub and Sentinel stay live at their old URLs (`/products/deletionreceipt/`, `/products/researcherhub/`, `/sentinel/`), but the navigation no longer links to them. A tools section is left for a later pull request. `/reports/` redirects to `/deep-dives/`, and the report files stay at their old paths under `/reports/`.
 
@@ -38,7 +38,7 @@ The product pages for deletionreceipt, ResearcherHub and Sentinel stay live at t
 1. Label (Deep Dive) and topic.
 2. Title, stated as a claim or a question.
 3. One-line summary.
-4. Byline: author / date / minutes to read.
+4. Byline: "By J8Q Labs" / date / minutes to read.
 5. The public article: two to four paragraphs on the event or question.
 6. "What this deep dive covers": one bullet per chapter, taken from the deck's agenda slide.
 7. The document card: a cover and a **Download** button. PDFs are linked directly, with no paywall or email gate (owner, 2026-12-05).
@@ -91,16 +91,16 @@ A deep dive is a PDF deck that answers one question. It runs to three or four ch
 **How the deck argues:**
 
 - Make big numbers concrete by comparing them with something the reader knows, such as homes powered or a famous public project.
-- Separate fact from reasoning. Say which part of a scenario follows a named forecaster and which is the author's own reasoning, and flag where sources disagree.
+- Separate fact from reasoning. Say which part of a scenario follows a named forecaster and which is J8Q Labs' own reasoning, and flag where sources disagree.
 - Define each technical term in the sentence that first uses it.
 
 **How it looks:** Inter throughout. Navy and off-white backgrounds, grey for comparison bars, blue as the only accent, used sparingly. No photographs, only charts, tables and stat cards. The wordmark stays small and in one fixed place, on the cover and the dividers, so the brand shows through the colour and the motif rather than a large logo.
 
 ## Voice and byline
 
-Research reads as one person's considered view, with the lab vouching for it. Every post carries the author's byline, and a post may end with a short personal sign-off. A named author earns trust that an unnamed lab doesn't get. The author's name lives in `src/_data/site.json`.
+J8Q Labs is the only identity. Posts are signed "By J8Q Labs", and no page, deck or profile names a person, says who is behind the lab, or links to a personal page. Links go only to J8Q Labs' own pages, such as the company page on LinkedIn (owner, 2026-12-05).
 
-The site, the decks and the LinkedIn page never say "we", "our" or "us" for J8Q Labs. J8Q Labs is one person, so "we" would suggest a team that doesn't exist. Name J8Q Labs or the author where a subject is needed, or write headings that need no pronoun ("Four topics", "Expertise"). A reader's own voice, as in a question the reader asks, can still say "we".
+The site, the decks and the LinkedIn page never say "we", "our" or "us" for J8Q Labs. J8Q Labs is one person, so "we" would suggest a team that doesn't exist. Name J8Q Labs where a subject is needed, or write headings that need no pronoun ("Four topics", "Expertise"). A reader's own voice, as in a question the reader asks, can still say "we".
 
 ## What the site leaves out
 
