@@ -1,0 +1,618 @@
+/* j8q labs research — styles for the publication: page heroes, post cards,
+   topic tabs, the post page, and the footer card. Loaded after site.css on
+   every page. Page-specific rules still live in each page's `pageStyle`. */
+
+.accent {
+    color: var(--accent);
+}
+
+/* ------------------------------------------------------------- Page hero */
+.page-hero {
+    padding: 72px 0 24px;
+    border-top: none;
+}
+
+.page-hero h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.page-hero p {
+    color: var(--text-secondary);
+    max-width: 620px;
+}
+
+.page-hero .page-kicker {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+}
+
+.listing {
+    padding-top: 32px;
+}
+
+/* ----------------------------------------------------------------- Prose */
+.prose p {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    line-height: 1.7;
+}
+
+.prose p strong {
+    color: var(--text-primary);
+}
+
+/* ------------------------------------------------------------ Topic tabs */
+.topic-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+}
+
+.topic-tabs a {
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.topic-tabs a:hover {
+    color: var(--text-primary);
+    border-color: #3d4f5f;
+}
+
+.topic-tabs a[aria-current="page"] {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+/* ------------------------------------------------------------- Post cards */
+.post-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.post-card.featured + .post-grid {
+    margin-top: 24px;
+}
+
+@media (max-width: 900px) {
+    .post-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .post-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.post-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.post-card:hover {
+    border-color: #3d4f5f;
+    transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .post-card:hover {
+        transform: none;
+    }
+}
+
+.post-card-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: inherit;
+}
+
+.post-card-link:hover {
+    color: inherit;
+}
+
+.post-card-body {
+    padding: 20px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.post-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+}
+
+.post-card .post-dek {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.post-card .post-meta:last-child {
+    margin-top: auto;
+}
+
+/* The large card at the top of the home page */
+.post-card.featured .post-card-link {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+}
+
+.post-card.featured .post-cover {
+    aspect-ratio: auto;
+    min-height: 280px;
+}
+
+.post-card.featured .post-cover-title {
+    font-size: 2.2rem;
+}
+
+.post-card.featured .post-card-body {
+    padding: 32px;
+    justify-content: center;
+}
+
+.post-card.featured h3 {
+    font-size: 1.6rem;
+}
+
+.post-card.featured .post-dek {
+    font-size: 1.05rem;
+}
+
+.post-card.featured .post-meta:last-child {
+    margin-top: 8px;
+}
+
+@media (max-width: 800px) {
+    .post-card.featured .post-card-link {
+        grid-template-columns: 1fr;
+    }
+    .post-card.featured .post-cover {
+        min-height: 200px;
+    }
+}
+
+/* Label row: "DEEP DIVE · AI Platforms" or "Jan 24, 2026 · 8 min read" */
+.post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.post-meta > * + *::before {
+    content: "·";
+    margin-right: 12px;
+    color: var(--text-muted);
+}
+
+.post-label {
+    color: var(--accent);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+}
+
+/* ------------------------------------------------- Covers (cards and deck)
+   The j8q labs motif: the hero's faint 48px grid and blue glow on navy,
+   with the topic above and the title below. */
+.post-cover,
+.deck-cover {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    aspect-ratio: 16 / 9;
+    background:
+        linear-gradient(rgba(250, 250, 250, 0.04) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(90deg, rgba(250, 250, 250, 0.04) 1px, transparent 1px) 0 0 / 32px 32px,
+        radial-gradient(ellipse 80% 70% at 85% 10%, rgba(59, 130, 246, 0.28), transparent 65%),
+        var(--bg-primary);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.post-cover::after,
+.deck-cover::after {
+    content: "";
+    position: absolute;
+    left: 24px;
+    bottom: 0;
+    width: 48px;
+    height: 3px;
+    background: var(--accent);
+}
+
+.post-cover-topic {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+}
+
+.post-cover-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    padding-bottom: 12px;
+}
+
+/* -------------------------------------------------------------- Post page */
+.post-header {
+    padding: 64px 0 8px;
+}
+
+.post-header h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 16px 0 12px;
+}
+
+.post-header .post-dek {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.byline {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.byline [aria-hidden] {
+    color: var(--text-muted);
+}
+
+.inline-subscribe {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin: 28px 0 8px;
+    padding: 16px 20px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.inline-subscribe .cta-button {
+    padding: 8px 18px;
+    font-size: 0.9rem;
+}
+
+.post-body {
+    padding-top: 32px;
+    padding-bottom: 64px;
+}
+
+.post-body > p {
+    color: #d4d4d4;
+    font-size: 1.08rem;
+    line-height: 1.75;
+    margin-bottom: 22px;
+}
+
+.post-body h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 40px 0 16px;
+}
+
+.covers {
+    list-style: none;
+}
+
+.covers li {
+    color: var(--text-secondary);
+    padding: 12px 0 12px 24px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    line-height: 1.6;
+}
+
+.covers li:last-child {
+    border-bottom: none;
+}
+
+.covers li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+}
+
+.covers strong {
+    color: var(--text-primary);
+}
+
+.deck-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 40px 0;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.deck-block .deck-cover {
+    border-bottom: none;
+    border-right: 1px solid var(--border);
+}
+
+.deck-cover-mark {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.deck-text {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.deck-kicker {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}
+
+.deck-text .alt-formats {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+    .deck-block {
+        grid-template-columns: 1fr;
+    }
+    .deck-block .deck-cover {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+}
+
+.post-body > .post-disclaimer {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+}
+
+.view-more {
+    margin-top: 28px;
+}
+
+/* ------------------------------------------------------- Home and listings */
+.topic-grid,
+.tool-grid,
+.offer-grid {
+    display: grid;
+    gap: 20px;
+}
+
+.topic-grid {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.tool-grid,
+.offer-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 960px) {
+    .topic-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 800px) {
+    .tool-grid,
+    .offer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .topic-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.topic-card h3 a {
+    color: var(--text-primary);
+}
+
+.topic-card h3 a:hover {
+    color: var(--accent);
+}
+
+.topic-count {
+    margin-top: 12px;
+    font-size: 0.8rem !important;
+    color: var(--text-muted) !important;
+}
+
+a.tool-card {
+    display: block;
+    color: inherit;
+    transition: border-color 0.2s;
+}
+
+a.tool-card:hover {
+    border-color: #3d4f5f;
+    color: inherit;
+}
+
+.tool-status {
+    font-size: 0.72rem !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent) !important;
+    margin-bottom: 8px;
+}
+
+.empty-note {
+    color: var(--text-secondary);
+    padding: 24px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    max-width: 620px;
+}
+
+.archive-list {
+    list-style: none;
+    max-width: 760px;
+}
+
+.archive-list li {
+    display: grid;
+    grid-template-columns: 110px 100px 1fr;
+    gap: 16px;
+    align-items: baseline;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.archive-list time {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.archive-list a {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.archive-list a:hover {
+    color: var(--accent);
+}
+
+@media (max-width: 600px) {
+    .archive-list li {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}
+
+/* --------------------------------------------------------- Footer card */
+.footer-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 32px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+.footer-logo {
+    height: 48px;
+    width: auto;
+}
+
+.footer-card-text {
+    flex: 1;
+}
+
+.footer-name {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.footer-tagline {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.footer-card .footer-subscribe {
+    padding: 10px 22px;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+    .footer-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.footer-disclaimer {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    max-width: 640px;
+    margin: 20px auto 0;
+    line-height: 1.5;
+}
+
+/* The Subscribe button in the top navigation. site.css's link reset for
+   `.nav-links > li > a` outranks `a.nav-cta`, so restate the button here. */
+.nav-links > li > a.nav-cta {
+    background: var(--accent);
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.nav-links > li > a.nav-cta:hover {
+    background: var(--accent-hover);
+    color: #fff;
+}
+
+/* Current page in the top navigation */
+.nav-links > li > a[aria-current="page"] {
+    color: var(--text-primary);
+}

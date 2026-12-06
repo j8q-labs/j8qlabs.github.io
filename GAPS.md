@@ -6,6 +6,9 @@ reference site's trust-building sections cannot be filled honestly today. Each i
 omitted on purpose, marked with a `<!-- GAP: ... -->` comment at the exact place
 it would render, and tracked here with what would unblock it.
 
+The research restructure of 2026-12-05 (see `docs/structure.md`) turned the
+site into a research publication. Its own omissions are listed there.
+
 Rule applied throughout: no invented content, no lorem ipsum, no decorative empty
 states that read as real. A section either has verifiable substance or it does not
 exist.
@@ -24,8 +27,8 @@ exist.
 - **What would unblock it:** at least **two** quotes, each with the quoted
   person's name, title, company, and their **written consent** to publish.
   A single quote reads as an outlier; two is the floor.
-- **Placeholder comment:** `index.html:323` (between the "who this is for" list
-  and the newsletter section — where the reference site's testimonial band sits).
+- **Placeholder comment:** `src/work-with-us/index.njk`, after the practice
+  areas, where the reference site's testimonial band sits.
 
 ## 2. Client logo wall
 
@@ -36,7 +39,9 @@ exist.
 - **What would unblock it:** ≥3 clients who have (a) completed a real engagement
   and (b) given written permission to display their name/logo. Fewer than 3 looks
   worse than none.
-- **Placeholder comment:** `index.html:129` (immediately after the hero).
+- **Placeholder comment:** none since the research restructure (2026-12-05).
+  The home page now leads with posts, so a logo wall would go on
+  `src/work-with-us/index.njk` once it exists.
 
 ## 3. Partner badges (AWS Advanced Tier, Microsoft Solutions Partner, Databricks Partner, …)
 
@@ -52,7 +57,7 @@ exist.
   then, a plain-text "built on / works with" tech list (no logos) is the ceiling —
   the capability grid already names Run:AI, KAI Scheduler, Slurm, and Iceberg in
   exactly that spirit.
-- **Placeholder comment:** `index.html:164` (end of the capability-grid section).
+- **Placeholder comment:** `src/work-with-us/index.njk`, end of the practice-areas grid.
 
 ## 4. Case studies with metrics
 
@@ -66,8 +71,9 @@ exist.
   writing to (a) being named or being described anonymously-but-truthfully, and
   (b) the specific numbers published. Metrics must come from the client's own
   measurements, not our estimates.
-- **Placeholder comments:** `index.html:259` (end of the products section),
-  `products/deletionreceipt/index.html:363` and `sentinel/index.html:295`
+- **Placeholder comments:** `src/work-with-us/index.njk` (after "How we can help"),
+  `src/tools/index.njk` (end of the tools), `src/products/deletionreceipt/index.html`
+  and `src/sentinel/index.html`
   (where the reference embeds case studies into detail pages).
 
 ## 5. Leadership / team grid
@@ -83,8 +89,10 @@ exist.
   headcount, no title theater, LinkedIn link included.
 - **What would unblock the full version:** the founder deciding to publish their
   name/photo/bio, and/or additional team members actually existing.
-- **Placeholder comment:** `about/index.html:200` (inside the "Who's behind
-  this" section, where the grid would go).
+- **Status since the research restructure (2026-12-05):** posts carry the
+  author's byline and the About page names the author, following the content
+  playbook in j8q-content-lab, where every piece is signed by the owner. A grid
+  is still omitted, because the team is one person. No placeholder comment.
 
 ## 6. Careers + benefits grid
 
@@ -95,8 +103,7 @@ exist.
 - **What would unblock it:** an actual open role with a real job description, and
   benefits that exist. Until then, even a "no openings right now" page adds
   nothing a visitor needs.
-- **Placeholder comment:** `about/index.html:207` (end of the about page, where
-  a careers teaser would sit).
+- **Placeholder comment:** none since the research restructure (2026-12-05).
 
 ## 7. Headline stat counters
 
@@ -109,12 +116,12 @@ exist.
   platform engineer, and (c) independently checkable — e.g. PyPI downloads after
   release, GitHub stars once organic, published report downloads if measured.
   Vanity thresholds matter: a counter reading "1" is worse than no counter.
-- **Placeholder comment:** `index.html:123` (inside the hero, after the CTAs).
+- **Placeholder comment:** `src/index.njk`, inside the hero, where a subscriber
+  count would go.
 
 ---
 
-## Line-number note for reviewers
+## Finding the placeholders
 
-The `Placeholder comment` line numbers above are correct as of the commit that
-adds this file. If the HTML shifts, `grep -rn "GAP:" --include="*.html" .` finds
-every anchor.
+The placeholder comments carry no line numbers, because templates shift.
+`grep -rn "GAP:" src` finds every anchor.

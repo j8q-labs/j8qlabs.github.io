@@ -1,0 +1,105 @@
+---
+layout: layouts/base.njk
+title: Tools
+description: Open-source tools from j8q labs for AI platform teams in regulated industries.
+section: tools
+---
+        <section class="page-hero" aria-labelledby="page-heading">
+            <div class="container">
+                <h1 id="page-heading">Tools<span class="accent">.</span></h1>
+                <p>Open-source tools built for the problems the research describes. One shipping, two in the works.</p>
+            </div>
+        </section>
+
+        <section id="products" class="no-rule" aria-label="Tools">
+            <div class="container">
+
+                <div class="product-row reveal">
+                    <div class="product-text">
+                        <p class="kicker">Shipping · Open source (MIT)</p>
+                        <h3>deletionreceipt</h3>
+                        <p>
+                            A read-only auditor for lakehouses on Apache Iceberg. You ran the
+                            delete — is the data actually gone, and can you prove it? <code>dr</code> reads
+                            Iceberg metadata plus the underlying Parquet files and emits a
+                            tamper-evident receipt with a verdict per data subject.
+                        </p>
+                        <p class="capabilities-heading">Core capabilities</p>
+                        <ul class="capability-list">
+                            <li>Six-verdict taxonomy per data subject</li>
+                            <li>Tamper-evident JSON receipts</li>
+                            <li>Ed25519 signing &amp; receipt chaining</li>
+                            <li>CI erasure gate via exit codes</li>
+                            <li>Salted hashes — no subject values stored</li>
+                            <li>Explicit UNKNOWN, never a silent pass</li>
+                        </ul>
+                        <a href="/products/deletionreceipt/" class="cta-button">How it works</a>
+                    </div>
+                    <div class="product-visual terminal" aria-hidden="true">
+                        <div><span class="prompt">$</span> <span class="cmd">dr audit db.users --catalog my_catalog \</span></div>
+                        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmd">--column email --values-file subjects.txt \</span></div>
+                        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmd">--prev last-receipt.json --sign ed25519-key.pem</span></div>
+                        <div><span class="prompt">$</span> <span class="cmd">dr verify receipt.json --pubkey audit-pub.pem</span></div>
+                    </div>
+                </div>
+
+                <div class="product-row flip reveal">
+                    <div class="product-text">
+                        <p class="kicker">Coming soon · In design</p>
+                        <h3>Sentinel</h3>
+                        <p>
+                            ML governance for financial AI. Model versioning, approval workflows,
+                            and audit trails that satisfy regulators without slowing down your team.
+                        </p>
+                        <p class="capabilities-heading">Core capabilities</p>
+                        <ul class="capability-list">
+                            <li>Version control for models, not just code</li>
+                            <li>Approval workflows with promotion gates</li>
+                            <li>Full data lineage, source to prediction</li>
+                            <li>Immutable logs of versions and decisions</li>
+                            <li>Pre-built templates (SR 11-7, MRM)</li>
+                            <li>Export-ready audit packages</li>
+                        </ul>
+                        <a href="/sentinel/" class="cta-button">Learn more</a>
+                    </div>
+                    <div class="product-visual">
+                        <span class="status-pill">Coming Soon</span>
+                        <p class="visual-note">In design. The deep dive covers the architecture behind it.</p>
+                        <a href="/p/ml-governance-financial-services/">Read the deep dive →</a>
+                    </div>
+                </div>
+
+                <div class="product-row reveal">
+                    <div class="product-text">
+                        <p class="kicker">Coming soon · In development</p>
+                        <h3>ResearcherHub</h3>
+                        <p>
+                            The missing UI for GPU orchestration. A self-service portal for ML
+                            researchers — job submission, queue visibility, and environment
+                            management on top of Run:AI, KAI Scheduler, and Slurm.
+                        </p>
+                        <p class="capabilities-heading">Core capabilities</p>
+                        <ul class="capability-list">
+                            <li>Self-service job submission</li>
+                            <li>Queue visibility</li>
+                            <li>Environment management</li>
+                            <li>Run:AI, KAI Scheduler, Slurm</li>
+                        </ul>
+                        <a href="/products/researcherhub/" class="cta-button">Learn more</a>
+                    </div>
+                    <div class="product-visual">
+                        <span class="status-pill">Coming Soon</span>
+                        <p class="visual-note">In development, in the open.</p>
+                        <a href="https://github.com/j8q-labs/researcherhub" class="github-link" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- GAP: case studies with metrics — intentionally omitted. Requires
+                     publishable client engagements with verified numbers and written
+                     consent; none exist. See GAPS.md. -->
+            </div>
+        </section>
+

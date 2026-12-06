@@ -1,0 +1,5 @@
+[
+  { "name": "deletionreceipt", "url": "/products/deletionreceipt/", "status": "Shipping · Open source (MIT)", "summary": "Erasure auditing for Apache Iceberg. Proves a delete actually removed the data." },
+  { "name": "Sentinel", "url": "/sentinel/", "status": "In design", "summary": "ML governance for financial AI: model versions, approval gates and audit trails." },
+  { "name": "ResearcherHub", "url": "/products/researcherhub/", "status": "In development", "summary": "The missing UI for GPU orchestration on Run:AI, KAI Scheduler and Slurm." }
+]
