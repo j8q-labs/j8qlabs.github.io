@@ -333,6 +333,21 @@
     margin-bottom: 22px;
 }
 
+/* Chart cards and figures in a post fill the column and keep their shape. */
+.post-body img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.post-body > ul {
+    color: #d4d4d4;
+    font-size: 1.08rem;
+    line-height: 1.75;
+    margin: 0 0 22px 22px;
+}
+
 .post-body h2 {
     font-size: 1.3rem;
     font-weight: 700;
