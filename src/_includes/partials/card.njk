@@ -1,5 +1,5 @@
 {#- A post card. `featured` makes it the large card at the top of a list.
-    A brief that lives on Substack links there (`externalUrl`); everything
+    A brief published elsewhere links there (`externalUrl`); everything
     else links to its page on this site. -#}
 {%- macro card(post, topics, featured=false) -%}
 {%- set href = post.data.externalUrl or post.url -%}

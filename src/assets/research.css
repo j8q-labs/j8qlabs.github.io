@@ -301,26 +301,6 @@
     color: var(--text-muted);
 }
 
-.inline-subscribe {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px 24px;
-    margin: 28px 0 8px;
-    padding: 16px 20px;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-}
-
-.inline-subscribe .cta-button {
-    padding: 8px 18px;
-    font-size: 0.9rem;
-}
-
 .post-body {
     padding-top: 32px;
     padding-bottom: 64px;
@@ -577,11 +557,6 @@ a.tool-card:hover {
     font-size: 0.9rem;
 }
 
-.footer-card .footer-subscribe {
-    padding: 10px 22px;
-    font-size: 0.9rem;
-}
-
 @media (max-width: 600px) {
     .footer-card {
         flex-direction: column;
@@ -595,21 +570,6 @@ a.tool-card:hover {
     max-width: 640px;
     margin: 20px auto 0;
     line-height: 1.5;
-}
-
-/* The Subscribe button in the top navigation. site.css's link reset for
-   `.nav-links > li > a` outranks `a.nav-cta`, so restate the button here. */
-.nav-links > li > a.nav-cta {
-    background: var(--accent);
-    color: #fff;
-    padding: 8px 18px;
-    border-radius: 8px;
-    font-weight: 600;
-}
-
-.nav-links > li > a.nav-cta:hover {
-    background: var(--accent-hover);
-    color: #fff;
 }
 
 /* Current page in the top navigation */

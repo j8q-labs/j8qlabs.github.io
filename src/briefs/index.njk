@@ -9,7 +9,7 @@ section: briefs
         <section class="page-hero" aria-labelledby="page-heading">
             <div class="container">
                 <h1 id="page-heading">Briefs<span class="accent">.</span></h1>
-                <p>A short email every week. Each brief takes one event from the past month, says what it shows about your own work, and gives you one thing to check in your own system that week.</p>
+                <p>A short piece every week. Each brief takes one event from the past month, says what it shows about your own work, and gives you one thing to check in your own system that week.</p>
             </div>
         </section>
 
@@ -22,10 +22,7 @@ section: briefs
                     {%- endfor %}
                 </div>
                 {%- else %}
-                <p class="empty-note">The first brief hasn't gone out yet. Subscribe below to get it when it does.</p>
+                <p class="empty-note">The first brief hasn't been published yet.</p>
                 {%- endif %}
             </div>
         </section>
-
-        {%- set subscribeHeading = "Get the weekly brief." %}
-        {% include "partials/subscribe.njk" %}

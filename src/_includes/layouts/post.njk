@@ -23,10 +23,6 @@ section: deep-dives
                 <span aria-hidden="true">/</span>
                 {{ content | readMinutes(readFrom) }} min read
             </p>
-            <div class="inline-subscribe">
-                <span>Get research like this in your inbox, free.</span>
-                <a href="{{ site.subscribe }}" class="cta-button" target="_blank" rel="noopener">Subscribe</a>
-            </div>
         </div>
     </header>
 
@@ -69,7 +65,6 @@ section: deep-dives
     </div>
 </article>
 
-{% include "partials/subscribe.njk" %}
 
 {%- set others = collections.posts | except(page.url) %}
 {%- if others.length %}

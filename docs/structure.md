@@ -1,6 +1,6 @@
 # Site structure: j8q labs research
 
-j8q.dev is a research publication first and a tool catalogue second. Its parts are deep dives built around one question, a free weekly brief, topic tabs, and one footer that carries the subscribe button. The owner set the promise, the PDF policy and the build tool on 2026-12-05.
+j8q.dev is a research publication first and a tool catalogue second. Its parts are deep dives built around one question, a free weekly brief, and topic tabs. Email subscription is left for a later pull request, so the site has no sign-up form or Subscribe button yet. The owner set the promise, the PDF policy and the build tool on 2026-12-05.
 
 ## The promise
 
@@ -19,7 +19,7 @@ Add a topic by adding an entry to that file. A topic gets a tab and a page at `/
 
 | URL | Page |
 |---|---|
-| `/` | Hero with the promise and Subscribe, the latest post as a large card, recent posts, the four topics, the tools, the sign-up form |
+| `/` | Hero with the promise, the latest post as a large card, recent posts, the four topics, the tools |
 | `/deep-dives/` | Every deep dive, with topic tabs |
 | `/topics/<slug>/` | The deep dives in one topic |
 | `/briefs/` | The weekly brief |
@@ -31,7 +31,7 @@ Add a topic by adding an entry to that file. A topic gets a tab and a page at `/
 
 The product pages keep their old URLs (`/products/deletionreceipt/`, `/products/researcherhub/`, `/sentinel/`). `/reports/` redirects to `/deep-dives/`, and the report files stay at their old paths under `/reports/`.
 
-**Navigation:** Deep Dives · Briefs · Work with us · Tools (menu) · About · **Subscribe**.
+**Navigation:** Deep Dives · Briefs · Work with us · Tools (menu) · About.
 
 ## A post page, top to bottom
 
@@ -39,12 +39,11 @@ The product pages keep their old URLs (`/products/deletionreceipt/`, `/products/
 2. Title, stated as a claim or a question.
 3. One-line summary.
 4. Byline: author / date / minutes to read.
-5. "Get research like this in your inbox, free," with Subscribe.
-6. The public article: two to four paragraphs on the event or question.
-7. "What this deep dive covers": one bullet per chapter, taken from the deck's agenda slide.
-8. The document card: a cover and a **Download** button. PDFs are linked directly, with no paywall or email gate (owner, 2026-12-05).
-9. The disclaimer.
-10. The sign-up form, then "Keep reading" with three cards.
+5. The public article: two to four paragraphs on the event or question.
+6. "What this deep dive covers": one bullet per chapter, taken from the deck's agenda slide.
+7. The document card: a cover and a **Download** button. PDFs are linked directly, with no paywall or email gate (owner, 2026-12-05).
+8. The disclaimer.
+9. "Keep reading" with three cards.
 
 ## Publishing a post
 
@@ -67,7 +66,7 @@ document:                  # optional: the deck or report
   format: PDF
   cta: Download the deep dive (PDF)
   download: true
-externalUrl: https://...   # optional: a brief that lives only on Substack
+externalUrl: https://...   # optional: a brief published elsewhere
 ---
 The public article, in Markdown.
 ```
