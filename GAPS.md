@@ -27,8 +27,8 @@ exist.
 - **What would unblock it:** at least **two** quotes, each with the quoted
   person's name, title, company, and their **written consent** to publish.
   A single quote reads as an outlier; two is the floor.
-- **Placeholder comment:** `src/work-with-us/index.njk`, after the "Where we
-  can help" grid, where a testimonial band would sit.
+- **Placeholder comment:** `src/work-with-us/index.njk`, after the "Areas of
+  expertise" grid, where a testimonial band would sit.
 
 ## 2. Client logo wall
 
@@ -57,7 +57,7 @@ exist.
   then, a plain-text "built on / works with" tech list (no logos) is the ceiling —
   the capability grid already names Run:AI, KAI Scheduler, Slurm, and Iceberg in
   exactly that spirit.
-- **Placeholder comment:** `src/work-with-us/index.njk`, end of the "Where we can help" grid.
+- **Placeholder comment:** `src/work-with-us/index.njk`, end of the "Areas of expertise" grid.
 
 ## 4. Case studies with metrics
 
